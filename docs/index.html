@@ -249,7 +249,7 @@
         <li><strong>Out of Scope #1:</strong> Playing songs out loud from the watch's speaker. Play it plays the song on your phone instead.</li>
         <li><strong>Moved into scope (v4):</strong> Lyrics on the watch so users can sing along. Built as Sing it, using timed lyrics from LRCLIB (community-submitted; a launch would need licensed lyrics).</li>
         <li><strong>Out of Scope #3:</strong> Lyric-based recognition (turning sung words into text as a backup to melody matching). It would improve accuracy, but it's too complex for this build, so I'm relying on melody matching alone.</li>
-        <li><strong>Future version:</strong> The plug-in mini mic from the concept render. The Waveshare watch has no port for one, so for now you sing into the watch's built-in mics.</li>
+        <li><strong>Next (in progress):</strong> a mini mic. The Waveshare watch has no port for a plug-in mic, so Jose, my engineering support, is soldering a mini mic directly onto the board. Until then you sing into the watch's built-in mics.</li>
       </ul>
 
       <h3>3. How It Works Under the Hood & Riskiest Assumption (Week 2+)</h3>
@@ -417,9 +417,10 @@
               alt="The new Karry-No-Key home page fitting on one laptop screen: account and Karry Points on the left, Tap to sing and the two game buttons in the middle, Recently Sung and Top Song on the right." />
             <p class="caption">Watch screens are mock-ups of the real screens; the website is a screenshot of the live layout with placeholder album covers.</p>
           </li>
+          <li><strong>Hardware, with my engineering support:</strong> Jose fitted the battery and wrote the code that switches on the watch's speaker. With the battery in, and the watch talking straight to the live site, Karry-No-Key now works completely independently of my laptop: no cable and no laptop server. Next, he's soldering a mini mic onto the board.</li>
           <li><strong>Also shipped this week:</strong> Play it (the song starts on your phone), Save it, and Sing it (lyrics on your wrist, in time with Spotify); Finish the Lyric on the website and the watch; Find my Karry-No-Key (last seen, battery, signal, Make it ring); Karry Points; a new three-column website with rotating greetings; and a security update so only my watch can use the watch routes.</li>
           <li><strong>What I learned:</strong> watching people use it is completely different from my own testing. I knew the songs I sang and how long to wait; testers didn't. Most of the problems weren't the clever part (recognising the song) but everything around it: starting, waiting, retrying and setting up. I also learned how a device talks securely to a live server, and how to debug hardware by making it tell you what it can see.</li>
-          <li><strong>What broke:</strong> the watch couldn't join a 5 GHz hotspot or a name with a curly apostrophe; the battery was still in its bag; Render stopped deploying automatically, so Play it wasn't live until a manual deploy; and the first Spotify reconnect didn't ask for the new permissions, so the login now always shows Spotify's approval page.</li>
+          <li><strong>What broke:</strong> the watch couldn't join a 5 GHz hotspot or a name with a curly apostrophe; the watch only ran while plugged in until the battery was fitted; Render stopped deploying automatically, so Play it wasn't live until a manual deploy; and the first Spotify reconnect didn't ask for the new permissions, so the login now always shows Spotify's approval page.</li>
           <li><strong>PRD v4 changes:</strong> see the PRD above. The watch is now standalone, sing-along moved into scope, and low-score guesses are the next fix.</li>
           <li><strong>Cost & time this week:</strong> $0 in new spend (Render, ACRCloud, PostHog, Spotify and LRCLIB are all free tiers) + ~$25 in Claude tokens (rough estimate at API rates; covered by my subscription) · 15 hours</li>
         </ul>
