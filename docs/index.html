@@ -260,11 +260,7 @@
       <p><strong>How I'll test it this week:</strong> record 5 NYU students each singing a different song into the laptop app, and count how often the right song is in the top 3. PostHog tracks every attempt, so the result comes from real data, not my memory.</p>
       <p><strong>Who I'll record and how I'll reach them:</strong></p>
       <ul>
-        <li>Tommy Ly – NYU Stern – reaching out via text</li>
-        <li>Selina de Dios – NYU Stern – reaching out via text</li>
-        <li>Jackson Lu – NYU Stern – reaching out via text</li>
-        <li>Sewon Lee – NYU Stern – reaching out via text</li>
-        <li>Amanda Tripodi – NYU Stern – reaching out via text</li>
+        <li>5 NYU Stern classmates – reaching out via text</li>
       </ul>
       <p><strong>Other risks:</strong> Spotify has tightened developer access (Premium needed, and only 5 test users can connect), and my ACRCloud free trial runs out in about 2 weeks.</p>
       <p><strong>Simple Architecture (now, website):</strong> User opens <a href="https://karry-no-key.onrender.com" target="_blank" rel="noopener">karry-no-key.onrender.com</a> on any phone or laptop and sings → the page sends the clip to the Karry-No-Key server (hosted on Render) → ACRCloud matches the melody → Spotify swaps any remix or cover for the original → page shows the top 3 matches → one tap on "Add to playlist" and the server adds it to the "Sung It" playlist</p>
@@ -373,7 +369,7 @@
           </li>
           <li><strong>Security audit:</strong> I tested the live site like an attacker would. Fake save tickets were rejected, there are no secret keys in the page or anywhere in the repo's history, and the rate limit kicked in with a <code>429</code> after 30 sings. But it turned out anyone could get past that limit by faking their address, and the watch's save button had no limit at all. Both are now fixed and tested. Full write-up in <a href="https://github.com/building-with-ai-f26/gac9718-karry-no-key/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>, and <code>AGENTS.md</code> now has a Shipping section, an "Ask me first" list and rules based on real mistakes my agent made.</li>
           <li><strong>Videos & screenshots:</strong> see the Product Showcase at the top of this page: the watch identifying and saving <em>Choosin' Texas</em>, the live site on my phone, and both songs in my "Sung It" playlist on Spotify.</li>
-          <li><strong>Outside test:</strong> two kids (my friend Arden's children) tried the live link on their own phone, start to finish. First reaction: <em>"This is so cool! How did she build it?!"</em> When they knew the song, it worked. When their tune was way off and they couldn't remember the words, it came back with lots of random Chinese songs instead of saying it wasn't sure. That matches what I've seen myself: the recognition is sometimes slightly off.</li>
+          <li><strong>Outside test:</strong> a friend's two children tried the live link on their own phone, start to finish. First reaction: <em>"This is so cool! How did she build it?!"</em> When they knew the song, it worked. When their tune was way off and they couldn't remember the words, it came back with lots of random Chinese songs instead of saying it wasn't sure. That matches what I've seen myself: the recognition is sometimes slightly off.</li>
           <li><strong>Things learned with AI:</strong> How to put an app on the internet. Until now it only ran on my laptop; now it runs on a server anyone can reach. I learned how hosting works (Render builds my code straight from GitHub every time I push), why secret keys go in the host's settings rather than the code, and how to let people save songs without sign-in while stopping strangers from abusing it. On the watch side I learned that hardware bugs are a different beast: the fix was often a single setting buried in a chip's datasheet.</li>
           <li><strong>What broke / changed in PRD:</strong>
             <ul>
@@ -395,7 +391,7 @@
         <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
         <ul>
           <li><strong>Chosen track: Track B (user experience).</strong> My biggest risk is whether a stranger can pick up the watch or open the live site and get from "song stuck in my head" to the song saved, without me explaining anything.</li>
-          <li><strong>How I tested:</strong> 7 people outside class: my friend Arden's two children, Jose (my boyfriend), Jose's mum, dad and brother (over Thanksgiving) and my roommate Phoebe. I gave each of them one goal, "Sing the song that's stuck in your head and save it to Spotify", handed over the watch or the live link, told them PostHog records what they do, and stayed quiet. Almost everyone tested on the watch, which PostHog can't screen-record (session replay only covers the website), so instead of replays I reviewed PostHog's watch event stream (sang, matched, saved, rejected, played, game rounds) alongside my notes.</li>
+          <li><strong>How I tested:</strong> 7 people outside class: a friend's two children, my boyfriend and his family (over Thanksgiving) and my roommate. I gave each of them one goal, "Sing the song that's stuck in your head and save it to Spotify", handed over the watch or the live link, told them PostHog records what they do, and stayed quiet. Almost everyone tested on the watch, which PostHog can't screen-record (session replay only covers the website), so instead of replays I reviewed PostHog's watch event stream (sang, matched, saved, rejected, played, game rounds) alongside my notes.</li>
           <li><strong>What PostHog showed:</strong> on Thanksgiving (27 Nov), the watch logged 4 sings. All 4 came back with a match, but 3 of the 4 matches were rejected with "Not my song". So people could get through the flow without help, but the answer was usually wrong when they sang casually. That's the clearest evidence that confident wrong answers are the biggest remaining problem, ahead of anything in the interface.</li>
           <li><strong>Where people struggled:</strong>
             <ul>
