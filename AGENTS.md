@@ -38,7 +38,9 @@ The app is deployed as a Render **Web Service** from this GitHub repo. Live URL:
 - Abuse limits: 30 sings per visitor per hour and 300 per hour for everyone together (each sing uses one ACRCloud recognition); 30 watch saves / "Not my song" taps per visitor per hour; each watch match can be saved once. The visitor's address comes from `CF-Connecting-IP` or the last `X-Forwarded-For` entry, because the first entry can be faked.
 - Security audit results: see `SECURITY.md`.
 - Free Render services sleep after ~15 minutes idle; the first visit after that takes up to a minute to wake.
-- Rollback: Render → the service → Events → pick the previous deploy → **Rollback**.
+- **Logs:** runtime logs (every request, ACRCloud results, Spotify saves, errors) are in Render → the service → **Logs**. Build logs (the `pip install` step and start-up) are in Render → **Events** → click a deploy.
+- **Rollback (target: under 2 minutes):** Render → the service → **Events** → find the last good deploy → **Rollback** → confirm. Check the live site loads, then fix the problem in code, push, and deploy again (**Manual Deploy → Deploy latest commit** if Auto-Deploy is off). Rolling back is on the Ask Me First list: the human does it.
+- **If the watch stops working after a deploy:** check Logs for `/identify-watch` errors first; the watch shows the server's reply code on screen.
 
 ## 3. Non-Negotiable Engineering Rules
 1. **Plan before coding:** Before touching multiple files, propose a brief plan and wait for approval.

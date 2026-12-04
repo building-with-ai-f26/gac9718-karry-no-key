@@ -428,9 +428,12 @@
       <div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
-          <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-          <li><strong>2-Minute Video & Final Polish:</strong> [Link/embed above]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
+          <li><strong>Hosting:</strong> Karry-No-Key runs on Render at <a href="https://karry-no-key.onrender.com" target="_blank" rel="noopener">karry-no-key.onrender.com</a>, linked from the top of this page. Testers outside class have completed the full workflow on their own (see Build 4), and PostHog tracks every step on the website and the watch (see the events screenshot in Build 2).</li>
+          <li><strong>Keys and secrets (re-checked 4 Dec):</strong> every private key (ACRCloud, Spotify, and the watch key) lives only in Render's environment variables and my git-ignored <code>.env</code>; the watch's Wi-Fi details live only in its git-ignored <code>secrets.h</code>. A script compared each real key against every commit in the repo's history and found none. The live page only contains PostHog's public <code>phc_</code> key, which is designed to be public. Full details in <a href="https://github.com/building-with-ai-f26/gac9718-karry-no-key/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</li>
+          <li><strong>Spending caps:</strong> ACRCloud (the only paid API) has no payment card saved and won't auto-upgrade; PostHog has a $0 billing limit; Render, Spotify and LRCLIB are free. On top of that, the app limits each person to 30 sings an hour, with 300 an hour in total.</li>
+          <li><strong>Logs and rollback:</strong> runtime logs are in Render → Logs and build logs in Render → Events. Rollback test: [I rolled back to the previous release in X seconds, checked the live site, then redeployed the latest version]. [Screenshots]</li>
+          <li><strong>2-minute video:</strong> [embedded in the Product Showcase at the top of this page]</li>
+          <li><strong>Cost & time this week:</strong> $0 in new spend + ~$[X] in Claude tokens (estimated at API rates; covered by my subscription) · [X] hours</li>
         </ul>
       </div>
     </section>
