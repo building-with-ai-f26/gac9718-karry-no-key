@@ -425,8 +425,23 @@ class Handler(BaseHTTPRequestHandler):
             track("watch_game_round", {"title": round_["title"]})
         reply(200, {"ok": True, **round_})
 
+    def do_HEAD(self):
+        """Render (and other uptime checkers) ask "are you there?" with HEAD. The logs showed these
+        failing with 501, so answer them: the same headers a page would get, without the page."""
+        filename, content_type = self.STATIC_FILES.get(urlparse(self.path).path, (None, None))
+        self.send_response(200 if filename else 404)
+        if content_type:
+            self.send_header("Content-Type", content_type)
+        self.end_headers()
+
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path == "/favicon.ico":
+            # Browsers always ask for this; the logs showed a 404 every visit. The pages now point
+            # to the logo as their icon, so answer "nothing here" quietly instead of an error.
+            self.send_response(204)
+            self.end_headers()
+            return
         if url.path in ("/spotify/login", "/spotify/callback"):
             self.handle_spotify_pages(url)
             return

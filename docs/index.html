@@ -228,6 +228,7 @@
       <h2>Living PRD (Product Requirements Document)</h2>
       <p class="meta">Updated every week as we test with real users and learn what works.</p>
 
+      <p class="meta"><strong>PRD v5 (final for this course) · 6 Dec 2026.</strong> Karry-No-Key is live and works end to end, on the watch and on any phone: sing or hum a song, it names it, and one tap plays it on your phone, saves it to Spotify or puts the lyrics on your wrist to sing along. It runs on its own battery with no laptop, tracks every step in PostHog, and has been tested by 7 people outside class. The biggest open problem, confirmed by testing, is accuracy when people sing casually or off-key; the roadmap below starts there.</p>
       <p class="meta"><strong>PRD v4 · 30 Nov 2026.</strong> Updated after Build 4 user testing (7 people outside class). Testing showed the song recognition works when people know the song; the bigger problems were around it: no way to redo a bad take, too little time to sing, silent waiting, a fiddly Wi-Fi set-up and confident wrong answers when someone sings off-key. The watch now works on its own (no laptop), and singing along (Play it / Sing it) moved from "out of scope" into the product.</p>
       <p class="meta"><strong>What testing changed in v4:</strong></p>
       <ul>
@@ -278,8 +279,8 @@
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">~$105 to date (projected ~$120–150 total)</div>
-          <div class="stat-note">Waveshare watch $39.35 + Claude ~$66 (estimated at API rates; covered by my subscription) + ACRCloud, PostHog, Render and the Spotify API $0 (free tiers). Still to come: more Claude usage, Spotify Premium for API access if needed (~$12/month), and an ACRCloud plan once the free trial ends.</div>
+          <div class="stat-value">~$115 to date (course total)</div>
+          <div class="stat-note">Waveshare watch $39.35 + Claude ~$76 (estimated at API rates; covered by my subscription) + ACRCloud, PostHog, Render and the Spotify API $0 (free tiers). Still to come: more Claude usage, Spotify Premium for API access if needed (~$12/month), and an ACRCloud plan once the free trial ends.</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Est. Cost Per User Run</div>
@@ -296,6 +297,16 @@
           <div class="stat-value">TBC</div>
         </div>
       </div>
+
+      <h3>5. What's Next: Roadmap After the Course</h3>
+      <ul>
+        <li><strong>1. Fewer confident wrong answers (first, because testing proved it matters most).</strong> 3 of 4 Thanksgiving matches were rejected as "Not my song". Next step: hide low-score guesses and say "Not sure, try the chorus!", then compare the rejection rate in PostHog before and after, and use the 12 vs 30-second data to set the default length.</li>
+        <li><strong>2. A better mic.</strong> A mini mic is being soldered onto the board, to see whether a closer, better mic improves recognition.</li>
+        <li><strong>3. Accounts.</strong> Sign-in (Supabase with Row Level Security), so each person gets their own songs, Karry Points and Spotify. This needs Spotify's extended quota, because development mode allows only 5 users.</li>
+        <li><strong>4. Licensed lyrics.</strong> Sing it and Finish the Lyric use community lyrics (LRCLIB), which is fine for a prototype; a launch needs a licensed provider.</li>
+        <li><strong>5. An app.</strong> First, make the website installable on a phone's home screen; later, an App Store app that can set up the watch's Wi-Fi from the phone.</li>
+        <li><strong>6. Real hardware.</strong> I've started talking to a manufacturer in China about a custom, branded version with a better mic, longer battery life and FCC/CE certification, under an NNN agreement before sharing designs.</li>
+      </ul>
     </section>
 
     <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
@@ -431,9 +442,18 @@
           <li><strong>Hosting:</strong> Karry-No-Key runs on Render at <a href="https://karry-no-key.onrender.com" target="_blank" rel="noopener">karry-no-key.onrender.com</a>, linked from the top of this page. Testers outside class have completed the full workflow on their own (see Build 4), and PostHog tracks every step on the website and the watch (see the events screenshot in Build 2).</li>
           <li><strong>Keys and secrets (re-checked 4 Dec):</strong> every private key (ACRCloud, Spotify, and the watch key) lives only in Render's environment variables and my git-ignored <code>.env</code>; the watch's Wi-Fi details live only in its git-ignored <code>secrets.h</code>. A script compared each real key against every commit in the repo's history and found none. The live page only contains PostHog's public <code>phc_</code> key, which is designed to be public. Full details in <a href="https://github.com/building-with-ai-f26/gac9718-karry-no-key/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</li>
           <li><strong>Spending caps:</strong> ACRCloud (the only paid API) has no payment card saved and won't auto-upgrade; PostHog has a $0 billing limit; Render, Spotify and LRCLIB are free. On top of that, the app limits each person to 30 sings an hour, with 300 an hour in total.</li>
-          <li><strong>Logs and rollback:</strong> runtime logs are in Render → Logs and build logs in Render → Events. Rollback test: [I rolled back to the previous release in X seconds, checked the live site, then redeployed the latest version]. [Screenshots]</li>
+          <li><strong>Logs:</strong> runtime logs are in Render → Logs (every request, start-ups and errors) and build logs in Render → Events. Reading the runtime logs turned up two small problems I hadn't noticed: every time Render checked the app was up, it got a <code>501</code> error (the app didn't answer "HEAD" requests), and every page visit logged a <code>404</code> for the missing browser-tab icon. Both are now fixed: the app answers HEAD checks, and every page uses the Karry-No-Key logo as its tab icon.
+            <img class="demo-img" src="images/build5-runtime-logs.png" width="1758" height="918" loading="lazy"
+              alt="Render's runtime logs for Karry-No-Key on 1 and 4 December: requests for the home page, recent songs and Find my returning 200, the server starting with 'Running python3 app/server.py', and the two problems found: a 404 for /favicon.ico and a 501 'Unsupported method HEAD'." />
+            <p class="caption">Render runtime logs, before the fix: the 404 for <code>/favicon.ico</code> and the 501 for <code>HEAD /</code> are the two problems the logs revealed.</p>
+          </li>
+          <li><strong>Rollback test:</strong> [I rolled back to the previous release in X seconds, checked the live site, then redeployed the latest version]. [Screenshot]</li>
           <li><strong>2-minute video:</strong> [embedded in the Product Showcase at the top of this page]</li>
-          <li><strong>Cost & time this week:</strong> $0 in new spend + ~$[X] in Claude tokens (estimated at API rates; covered by my subscription) · [X] hours</li>
+          <li><strong>What shipped:</strong> the launch checks above, a logs and rollback runbook in <code>AGENTS.md</code>, PostHog evidence on this page, the final PRD with a roadmap, and the 2-minute video. I also removed testers' names from this page for privacy, at my professor's suggestion.</li>
+          <li><strong>What I learned:</strong> running a live product is as much about operations as features: knowing where the logs are, how to undo a bad release in under two minutes, where every key lives, and what each service could cost me. I also learned to protect testers' privacy when writing up evidence in public.</li>
+          <li><strong>What broke:</strong> Render had stopped deploying automatically after pushes, so for a while the live site was behind my code (Play it was "missing" until a manual deploy). I now check Render's Events after every push, and the runbook says so.</li>
+          <li><strong>Beyond the course:</strong> I've started conversations with a manufacturer in China about a custom version, and the mini mic is in progress.</li>
+          <li><strong>Cost & time this week:</strong> $0 in new spend + ~$10 in Claude tokens (estimated at API rates; covered by my subscription) · 7 hours</li>
         </ul>
       </div>
     </section>
