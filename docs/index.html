@@ -197,6 +197,9 @@
         <strong>Current Status:</strong> <strong>Build 4: tested with 7 people outside class, live at <a href="https://karry-no-key.onrender.com" target="_blank" rel="noopener">karry-no-key.onrender.com</a></strong> (works on your phone; may take up to a minute to wake up)<br />
         <strong>Demo:</strong> The watch working end to end, the live web app on my phone, and the song landing in Spotify
       </p>
+      <video class="demo-img" src="images/build5-ad.mp4" poster="images/build5-ad-poster.jpg" controls playsinline preload="none" width="1920" height="1080"
+        aria-label="Two-minute Karry-No-Key video: the problem of a song stuck in your head, the product reveal, how the watch works with Choosin' Texas by Ella Langley, real footage of the watch and Spotify, the live website, and testing evidence from PostHog."></video>
+      <p class="caption">The 2-minute video: the problem, the product, a complete run on the real watch and the live site, and the evidence from user testing and PostHog. Music is an original track; sing-along lines are placeholder lyrics written for the video.</p>
       <div class="media-row">
         <figure>
           <video src="images/build3-watch-demo.mp4" poster="images/build3-watch-demo-poster.jpg" controls playsinline preload="none" width="540" height="960"
@@ -455,7 +458,7 @@
             <img class="demo-img" src="images/build5-rollback.png" width="2210" height="1252" loading="lazy"
               alt="Render's Events page for karry-no-key during the rollback test: 'Deploy started for 00c0d06: Clearer errors for Play it and Sing it, manually triggered by you via Dashboard' at 9:41 PM and 'Deploy live for 00c0d06' at 9:42 PM, with a note that Auto-Deploy was disabled because a specific commit was deployed." />
           </li>
-          <li><strong>2-minute video:</strong> [embedded in the Product Showcase at the top of this page]</li>
+          <li><strong>2-minute video:</strong> at the top of this page, in the Product Showcase. It covers the problem, the product, a complete run on the real watch and the live site (finding and saving <em>Choosin' Texas</em>), and the testing and analytics evidence</li>
           <li><strong>What shipped:</strong> the launch checks above, a logs and rollback runbook in <code>AGENTS.md</code>, PostHog evidence on this page, the final PRD with a roadmap, and the 2-minute video. I also removed testers' names from this page for privacy, at my professor's suggestion.</li>
           <li><strong>What I learned:</strong> running a live product is as much about operations as features: knowing where the logs are, how to undo a bad release in under two minutes, where every key lives, and what each service could cost me. I also learned to protect testers' privacy when writing up evidence in public.</li>
           <li><strong>What broke:</strong> Render had stopped deploying automatically after pushes, so for a while the live site was behind my code (Play it was "missing" until a manual deploy). I now check Render's Events after every push, and the runbook says so.</li>
