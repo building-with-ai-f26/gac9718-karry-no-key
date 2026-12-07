@@ -39,7 +39,7 @@ The app is deployed as a Render **Web Service** from this GitHub repo. Live URL:
 - Security audit results: see `SECURITY.md`.
 - Free Render services sleep after ~15 minutes idle; the first visit after that takes up to a minute to wake.
 - **Logs:** runtime logs (every request, ACRCloud results, Spotify saves, errors) are in Render → the service → **Logs**. Build logs (the `pip install` step and start-up) are in Render → **Events** → click a deploy.
-- **Rollback (target: under 2 minutes):** Render → the service → **Events** → find the last good deploy → **Rollback** → confirm. Check the live site loads, then fix the problem in code, push, and deploy again (**Manual Deploy → Deploy latest commit** if Auto-Deploy is off). Rolling back is on the Ask Me First list: the human does it.
+- **Rollback (target: under 2 minutes; tested 6 Dec: 48 seconds):** Render → the service → **Manual Deploy ▾ → Deploy a specific commit** → pick the last good commit → Deploy. (One-click **Rollback** in Events only works for the two most recent builds on the free plan.) Check the live site loads, then fix the problem in code, push, and deploy again (**Manual Deploy → Deploy latest commit** if Auto-Deploy is off). Rolling back is on the Ask Me First list: the human does it.
 - **If the watch stops working after a deploy:** check Logs for `/identify-watch` errors first; the watch shows the server's reply code on screen.
 
 ## 3. Non-Negotiable Engineering Rules
