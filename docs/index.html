@@ -200,7 +200,7 @@
         <strong>Demo:</strong> The watch working end to end, the live web app on my phone, and the song landing in Spotify
       </p>
       <video class="demo-img" src="images/build5-ad.mp4" poster="images/build5-ad-poster.jpg" controls playsinline preload="none" width="1920" height="1080"
-        aria-label="Two-minute Karry-No-Key video: the problem of a song stuck in your head, the product reveal, how the watch works with Choosin' Texas by Ella Langley, real footage of the watch and Spotify, the live website, and testing evidence from PostHog."></video>
+        aria-label="Two-minute Karry-No-Key video with voiceover: the problem of a song stuck in your head, the product reveal, how the watch works with Choosin' Texas by Ella Langley, real footage of the watch and Spotify, the live website, and testing evidence from PostHog."></video>
       <p class="caption">The 2-minute video: the problem, the product, a complete run on the real watch and the live site, and the evidence from user testing and PostHog. Sing-along lines are placeholder lyrics written for the video.</p>
       <div class="media-row">
         <figure>
@@ -467,6 +467,22 @@
           <li><strong>Beyond the course:</strong> I've started conversations with a manufacturer in China about a custom version, and the mini mic is in progress.</li>
           <li><strong>Cost & time this week:</strong> $0 in new spend + ~$10 in Claude tokens (estimated at API rates; covered by my subscription) · 7 hours</li>
         </ul>
+      </div>
+
+      <div class="log-entry">
+        <h3>Out of Scope · Final Tweaks Before Demo Day (7 Dec)</h3>
+        <p>Extra work after Build 5, to get Karry-No-Key ready for Demo Day. Not part of the Build 5 submission.</p>
+        <ul>
+          <li><strong>A premium look across the whole site:</strong> every page now shares one style in the brand colours (pink and plum) and the brand font, Fredoka. I gave the home page, both games, Find my and the account page bigger type, rounded cards and pink gradient buttons, and took out the emojis.</li>
+          <li><strong>Beat the Intro is live:</strong> the second game. You hear the first seconds of a song (free 30-second previews from Deezer) and pick the title from four choices. The faster you answer, the more Karry Points you win: 30 under 3 seconds, 20 under 6, 10 under 10.</li>
+          <li><strong>Welcome pop-up:</strong> first-time visitors are asked "What should we call you?", so the greeting uses their name from the start. "Maybe later" closes it for good on that device.</li>
+          <li><strong>Mic tab icon:</strong> the browser tab now shows just the mic from the logo, which is easier to read at a small size than the full Karry-No-Key logo.</li>
+          <li><strong>Accounts, built but switched off for now:</strong> I built sign-up and sign-in (email and password, using Supabase), a settings page to change your name, email and password, and a way to link your watch to your account, so the songs you save and the points you win on the watch show up on the website. Each person can only see their own songs and points: the database only lets you read your own rows, and the server handles every write. I tested it with two accounts to prove neither could see the other's data. To keep it quick and easy for everyone to try at Demo Day, accounts stay off until after Demo Day; switching them on is just a case of adding three keys in Render.</li>
+          <li><strong>Video with voiceover:</strong> the 2-minute video at the top of this page now has a voiceover.</li>
+        </ul>
+        <img class="demo-img" src="images/final-tweaks.jpg" width="2422" height="720" loading="lazy"
+          alt="Two screenshots of the redesigned site: the Beat the Intro start screen, a plum card with the title, three point tiles (30 points under 3 seconds, 20 under 6, 10 under 10) and a pink Start button; and the welcome pop-up on the home page asking 'Hey, superstar! What should we call you?' with a name box, a Let's sing button and Maybe later." />
+        <p class="caption">The redesigned Beat the Intro and the new welcome pop-up.</p>
       </div>
     </section>
   </div>
