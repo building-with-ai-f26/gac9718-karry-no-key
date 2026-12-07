@@ -2,48 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="/karry-no-key-logo-pink.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Finish the Lyric · Karry-No-Key</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root { --pink: #EE5A93; --pink-dark: #B8336A; --ink: #2A1F2D; --soft: #FFF3F8; --green: #1F8A5B; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Fredoka", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-           background: var(--soft); color: var(--ink); display: flex; justify-content: center; padding: 24px 16px; }
-    main { width: 100%; max-width: 440px; text-align: center; }
-    .logo { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto 4px; }
-    h1 { margin: 8px 0 6px; font-size: 32px; color: var(--pink-dark); }
-    .sub { margin: 0 0 24px; font-size: 17px; color: #5E4D62; }
-    .big { border: none; border-radius: 999px; background: var(--pink); color: #fff; font-family: inherit;
-           font-weight: 700; font-size: 20px; padding: 16px 36px; min-height: 56px; cursor: pointer;
-           box-shadow: 0 8px 24px rgba(238,90,147,.35); }
-    .big:disabled { opacity: .5; cursor: default; }
-    .ghost { display: inline-block; margin-top: 14px; color: var(--pink-dark); font-weight: 600; text-decoration: none;
-             font-size: 16px; padding: 10px; }
-    button:focus-visible, a:focus-visible { outline: 3px solid var(--pink-dark); outline-offset: 3px; }
-    .progress { font-weight: 600; color: #5E4D62; margin-bottom: 10px; }
-    .song { font-size: 15px; color: #5E4D62; margin-bottom: 14px; }
-    .line { background: #fff; border-radius: 16px; padding: 22px 18px; font-size: 22px; line-height: 1.45;
-            font-weight: 600; box-shadow: 0 2px 12px rgba(0,0,0,.06); margin-bottom: 18px; min-height: 96px; }
-    .gap { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--pink); color: var(--pink-dark); }
-    .choices { display: grid; gap: 10px; }
-    .choice { border: 2px solid var(--pink); background: #fff; color: var(--ink); border-radius: 14px;
-              font-family: inherit; font-size: 19px; font-weight: 600; padding: 14px; min-height: 52px; cursor: pointer; }
-    .choice.right { background: var(--green); border-color: var(--green); color: #fff; }
-    .choice.wrong { background: #fff; border-color: #C9B8C6; color: #8A7A88; text-decoration: line-through; }
-    .choice:disabled { cursor: default; }
-    #feedback { min-height: 1.6em; margin: 16px 0 0; font-weight: 700; font-size: 19px; }
-    #feedback.good { color: var(--green); }
-    #feedback.bad { color: var(--pink-dark); }
-    .score { font-size: 64px; font-weight: 700; color: var(--pink); margin: 6px 0 0; }
-    .verdict { font-size: 24px; font-weight: 700; margin: 4px 0 20px; }
-    .earned { margin: -10px 0 20px; font-size: 19px; font-weight: 700; color: var(--pink-dark); }
-    #status { margin-top: 18px; font-weight: 600; min-height: 1.4em; }
-    [hidden] { display: none !important; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/brand.css" />
     <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Eh Rh Ph Oh Lh qh init yd bd dd fd Sd wc md xd ad Ed Ad Rd Pd Od Fd capture getExtension gr pd gd calculateEventProperties Ld register register_once register_for_session unregister unregister_for_session zd hd jd getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Hd identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Ud shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty qd Td createPersonProfile setInternalOrTestUser Bd Uh zh opt_in_capturing opt_out_capturing Hh has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing $d debug kc Ls getPageViewId captureTraceFeedback captureTraceMetric rd".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_CHj8esjkwBFXBDRnBq6GFavcuJAyKmhJJ9stAEoG4KNJ', {
@@ -57,42 +23,51 @@
 <main>
   <a href="/"><img class="logo" src="/karry-no-key-logo-pink.svg" alt="Karry-No-Key home" width="662" height="213" /></a>
 
-  <section id="start">
-    <h1>Finish the Lyric</h1>
-    <p class="sub">Five lines from songs in your Sung It playlist. Tap the missing word!</p>
-    <button class="big" id="play">Play</button>
-    <div id="status" role="status"></div>
-    <a class="ghost" href="/">← Back to Tap to sing</a>
+  <section id="start" class="stage">
+    <span class="eyebrow">Karry-No-Key game</span>
+    <h1>Finish the <em>Lyric</em></h1>
+    <p class="sub">Five lines from songs you&#8217;ve sung. Tap the missing word to keep the song going.</p>
+    <div class="tiers">
+      <div class="tier top"><span class="pts">10</span><span class="unit">points</span><span class="when">every right word</span></div>
+      <div class="tier"><span class="pts">50</span><span class="unit">bonus</span><span class="when">perfect game</span></div>
+      <div class="tier"><span class="pts">5</span><span class="unit">lines</span><span class="when">per game</span></div>
+    </div>
+    <button class="big" id="play" style="margin-top:22px">Play</button>
+    <p class="page-msg" id="status" role="status" style="color:var(--pink-light)"></p>
   </section>
 
-  <section id="round" hidden>
-    <div class="progress" id="progress"></div>
-    <div class="song" id="song"></div>
+  <section id="round" class="stage" hidden>
+    <div class="top-row"><div class="dots" id="dots"></div><div class="progress" id="progress"></div></div>
+    <span class="song-tag" id="song"></span>
     <div class="line" id="line" aria-live="polite"></div>
-    <div class="choices" id="choices"></div>
+    <div class="choices words" id="choices"></div>
     <p id="feedback" role="status"></p>
   </section>
 
-  <section id="end" hidden>
-    <h1>You scored</h1>
+  <section id="end" class="stage" hidden>
+    <span class="eyebrow">Final score</span>
     <p class="score" id="final"></p>
     <p class="verdict" id="verdict"></p>
-    <p class="earned" id="earned"></p>
-    <button class="big" id="again">Play again</button><br />
-    <a class="ghost" href="/">← Back to Tap to sing</a>
+    <p class="earned" id="earned"></p><br />
+    <button class="big" id="again">Play again</button>
   </section>
+  <a class="ghost" href="/">&#8592; Back to Karry-No-Key</a>
 </main>
 
+<script src="/account.js"></script>
 <script>
   const ROUNDS = 5;
   const $ = (id) => document.getElementById(id);
   let roundNo = 0, score = 0, seen = new Set(), upcoming = null;
 
-  // Karry Points from games are kept on this device (shown on the home page with your song points).
+  // Karry Points: saved to your account when you're signed in (the server checks them),
+  // otherwise kept on this device.
   const POINTS_PER_LYRIC = 10, PERFECT_BONUS = 50;
   let earned = 0;
-  function addPoints(n) {
+  async function addPoints(n) {
     earned += n;
+    const r = await KNK.awardPoints(n === PERFECT_BONUS ? "lyric_perfect" : "lyric_correct");
+    if (!r.signedOut) return;
     try {
       const now = parseInt(localStorage.getItem("knk-game-points") || "0", 10) || 0;
       localStorage.setItem("knk-game-points", String(now + n));
@@ -106,7 +81,7 @@
   // Ask the server for a round, skipping lines we've already played this game.
   async function fetchRound() {
     for (let tries = 0; tries < 4; tries++) {
-      const resp = await fetch("/game/round", { cache: "no-store" });
+      const resp = await KNK.authFetch("/game/round", { cache: "no-store" });
       const data = await resp.json();
       if (!data.ok) return data;
       const key = data.before + "|" + data.answer + "|" + data.after;
@@ -156,7 +131,8 @@
     if (!r || !r.ok) { endGame(); return; }
     roundNo++;
     show("round");
-    $("progress").textContent = "Round " + roundNo + " of " + ROUNDS + " · Score " + score;
+    $("progress").textContent = "Line " + roundNo + " of " + ROUNDS + " \u00B7 Score " + score;
+    $("dots").innerHTML = Array.from({ length: ROUNDS }, (_, k) => '<i class="' + (k + 1 < roundNo ? "done" : k + 1 === roundNo ? "now" : "") + '"></i>').join("");
     $("song").textContent = r.title + " · " + r.artist;
     $("feedback").textContent = "";
     $("feedback").className = "";
@@ -165,7 +141,7 @@
     box.textContent = "";
     for (const word of r.choices) {
       const b = document.createElement("button");
-      b.className = "choice";
+      b.className = "choice word";
       b.textContent = word;
       b.addEventListener("click", () => answer(r, word, b));
       box.append(b);
@@ -186,7 +162,7 @@
     drawLine(r, r.answer);
     $("feedback").textContent = right ? "Correct! +" + POINTS_PER_LYRIC + " Karry Points" : "Not quite. It was \u201c" + r.answer + "\u201d";
     $("feedback").className = right ? "good" : "bad";
-    $("progress").textContent = "Round " + roundNo + " of " + ROUNDS + " · Score " + score;
+    $("progress").textContent = "Line " + roundNo + " of " + ROUNDS + " \u00B7 Score " + score;
     track("game_answered", { correct: right, round: roundNo, title: r.title, artist: r.artist });
     setTimeout(async () => {
       if (roundNo >= ROUNDS) { endGame(); return; }
@@ -198,12 +174,12 @@
 
   function endGame() {
     show("end");
-    $("final").textContent = score + " / " + roundNo;
-    $("verdict").textContent = score === roundNo && roundNo > 0 ? "Lyric legend! 🎤"
-      : score >= Math.ceil(roundNo * 0.6) ? "So close! Nearly a legend." : "Keep singing! 🎶";
+    $("final").innerHTML = score + "<span>/</span>" + roundNo;
+    $("verdict").textContent = score === roundNo && roundNo > 0 ? "Lyric legend!"
+      : score >= Math.ceil(roundNo * 0.6) ? "So close! Nearly a legend." : "Keep singing!";
     if (score === roundNo && roundNo > 0) addPoints(PERFECT_BONUS);
     $("earned").textContent = earned > 0
-      ? "+" + earned + " Karry Points" + (score === roundNo && roundNo > 0 ? " (including a " + PERFECT_BONUS + "-point perfect bonus!)" : "")
+      ? "+" + earned + " Karry Points" + (score === roundNo && roundNo > 0 ? " (with a " + PERFECT_BONUS + "-point perfect bonus)" : "")
       : "No points this time. Have another go!";
     track("game_finished", { score: score, rounds: roundNo, points: earned });
     $("again").focus();

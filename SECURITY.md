@@ -112,3 +112,24 @@ I asked Claude to read the server code and try to break the live app. It found:
 
 - Spotify now has two extra permissions: control playback (`user-modify-playback-state`) and see what's playing (`user-read-playback-state`). The new refresh token went into `.env` and Render only, and was never shown on screen.
 - **Remaining issue:** Play it always plays on the owner's Spotify, because there's no sign-in yet. Personal Spotify for each user comes with sign-in (Spotify development mode allows 5 users).
+
+## Update (7 Dec 2026): accounts, Beat the Intro, private songs and points
+
+Everyone now has their own account (Supabase: email + password). Your songs and Karry Points belong to your account and nobody else can see them.
+
+| New route | What it does | Protection |
+|---|---|---|
+| `GET /auth-config` | Gives the sign-in form Supabase's address and **publishable** key | Both are public by design; the publishable key can only read your own rows (Row Level Security) |
+| `GET /me` | Your name, points, songs, Top Song and whether your watch is linked | Needs a valid sign-in token, which the server checks with Supabase; only ever returns your own rows |
+| `POST /me/name`, `/me/points`, `/me/link-watch`, `/me/unlink-watch` | Change your name, add game points, link or unlink the watch | Sign-in token; 300 actions per visitor per hour. Points: the server decides the amount from a fixed list (no free points), max 600 game points per account per hour. Linking the watch needs the 6-digit code on its screen, with the same guessing limits as Find my |
+| `GET /game/intro-round` | Beat the Intro round: a 30-second Deezer preview + 4 titles | 200 rounds per visitor per hour; only sends a Deezer link, never audio through our server |
+| `POST /save` (changed) | Saves a sung song | Now needs sign-in and goes into **your** songs (+100 points) |
+| `GET /recent-songs` | **Removed.** It showed the shared Sung It playlist to anyone | |
+
+- **Keys:** `SUPABASE_SECRET_KEY` lives only in `.env` and Render. The server sends it only in the `apikey` header to Supabase, never to a browser. `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are public by design.
+- **Database:** Row Level Security is on for every table (`supabase/schema.sql`). People can only read their own rows; there are no insert, update or delete rules, so all writes go through the server.
+- **Passwords** are handled by Supabase only. Karry-No-Key's server never sees them.
+- **Finish the Lyric** now uses your own songs (topped up with well-known songs), so nobody sees anyone else's songs. Signed out, it only uses well-known songs.
+- **The watch** saves into the account it's linked to (watch songs show "⌚ Watch").
+- **Remaining issue:** there's one watch, so one account can link it at a time. Linking it from a second account moves it.
+- **Remaining issue:** game points still rely on the browser reporting a right answer. The server caps them per hour, which is fine for a prototype.

@@ -36,7 +36,9 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+import accounts
 import game
+import intro
 import spotify
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -86,7 +88,8 @@ def load_env():
     # Real environment variables win over the file. On Render, the keys live in the service's
     # "Environment" settings (there is no .env file in the cloud).
     for key in ("ACR_HOST", "ACR_ACCESS_KEY", "ACR_ACCESS_SECRET",
-                "SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN", "WATCH_KEY"):
+                "SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN", "WATCH_KEY",
+                "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SECRET_KEY"):
         if os.environ.get(key):
             env[key] = os.environ[key]
     return env
@@ -163,6 +166,7 @@ def code_is_right(visitor, code):
     return False
 
 
+_account_actions = {}
 RECENT_LIST_PER_HOUR = 120
 _recent_list_views = {}
 RECENT_SONGS_SHOWN = 8
@@ -194,6 +198,12 @@ def issue_save_ticket(song):
             del _save_tickets[old]
         _save_tickets[ticket] = (now, song)
     return ticket
+
+
+def issue_save_ticket_again(ticket, song):
+    """Put a ticket back (same expiry clock restarts), e.g. when someone needs to sign in first."""
+    with _rate_lock:
+        _save_tickets[ticket] = (time.time(), song)
 
 
 def use_save_ticket(ticket):
@@ -312,6 +322,12 @@ class Handler(BaseHTTPRequestHandler):
         "/play": ("play.html", "text/html; charset=utf-8"),
         "/find": ("find.html", "text/html; charset=utf-8"),
         "/beat": ("beat.html", "text/html; charset=utf-8"),
+        "/brand.css": ("brand.css", "text/css; charset=utf-8"),
+        "/settings": ("settings.html", "text/html; charset=utf-8"),
+        "/account.js": ("account.js", "text/javascript; charset=utf-8"),
+        "/favicon-32.png": ("favicon-32.png", "image/png"),
+        "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+        "/mic-512.png": ("mic-512.png", "image/png"),
     }
 
     def send_html(self, status, message):
@@ -408,12 +424,25 @@ class Handler(BaseHTTPRequestHandler):
         if not allowed_game_round(self.visitor()):
             reply(429, {"ok": False, "message": "That's a lot of rounds! Take a break and come back soon."})
             return
+        env = load_env()
+        popular = [{"title": t, "artist": a} for t, a in intro.POPULAR]
         try:
-            songs = spotify.playlist_songs(load_env())
-        except (spotify.SpotifyError, urllib.error.URLError, KeyError) as e:
-            print("Couldn't read the playlist for the game:", e)
-            reply(502, {"ok": False, "message": "Couldn't reach Spotify. Try again in a moment."})
-            return
+            # Your own songs: the signed-in person's (web) or the linked account's (watch). Topped up
+            # with well-known songs, so nobody ever sees someone else's songs.
+            owner = accounts.watch_owner(env) if for_watch else (self.signed_in_user() or {}).get("id")
+            if not accounts.enabled(env):
+                songs = spotify.playlist_songs(env)   # accounts off: the shared Sung It playlist, as before
+            elif owner:
+                songs = accounts.list_songs(env, owner, 50)
+                if len(songs) < 3:
+                    songs = songs + popular
+            elif for_watch:
+                songs = spotify.playlist_songs(env)   # watch not linked yet: the owner's Sung It playlist
+            else:
+                songs = popular
+        except (spotify.SpotifyError, accounts.AccountError, urllib.error.URLError, KeyError) as e:
+            print("Couldn't read songs for the game:", e)
+            songs = popular
         if not songs:
             reply(200, {"ok": False, "message": "Your Sung It playlist is empty. Sing a song first!"})
             return
@@ -437,19 +466,26 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url = urlparse(self.path)
         if url.path == "/favicon.ico":
-            # Browsers always ask for this; the logs showed a 404 every visit. The pages now point
-            # to the logo as their icon, so answer "nothing here" quietly instead of an error.
-            self.send_response(204)
-            self.end_headers()
+            # Browsers always ask for this: answer with the mic icon.
+            self.path = "/favicon-32.png"
+        if url.path == "/auth-config":
+            self.send_json(200, accounts.public_config(load_env()))
+            return
+        if url.path == "/me":
+            self.send_me()
+            return
+        if url.path == "/recent-songs" and not accounts.enabled(load_env()):
+            # Only while accounts are off: the shared Sung It list, as before.
+            self.send_recent_songs()
+            return
+        if url.path == "/game/intro-round":
+            self.send_intro_round()
             return
         if url.path in ("/spotify/login", "/spotify/callback"):
             self.handle_spotify_pages(url)
             return
         if url.path in ("/game/round", "/game/round-watch"):
             self.send_game_round(for_watch=url.path == "/game/round-watch")
-            return
-        if url.path == "/recent-songs":
-            self.send_recent_songs()
             return
         if self.path not in self.STATIC_FILES:
             self.send_error(404)
@@ -607,14 +643,27 @@ class Handler(BaseHTTPRequestHandler):
             self.send_text("error\nNothing to save yet. Sing a song first.")
             return
         song = dict(last_watch_match)
+        env = load_env()
+        owner = accounts.watch_owner(env)
+        in_account = False
+        if owner:
+            # The watch is linked to an account: the song goes into that person's songs (+100 points).
+            try:
+                accounts.add_song(env, owner, song["title"], song["artist"], song.get("spotify_url", ""), "watch")
+                in_account = True
+            except (accounts.AccountError, urllib.error.URLError) as e:
+                print("Couldn't save the watch song to the account:", e)
         try:
-            spotify.save_song(load_env(), song["title"], song["artist"], song.get("spotify_id"))
+            spotify.save_song(env, song["title"], song["artist"], song.get("spotify_id"))
             print(f"Saved to Spotify: {song['title']} by {song['artist']}")
             track("watch_saved_to_spotify", {"title": song["title"], "artist": song["artist"]})
             self.send_text("saved\nSaved to Sung It")
         except (spotify.SpotifyError, urllib.error.URLError, KeyError) as e:
             print("Spotify save failed:", e)
             track("watch_save_failed", {"title": song["title"], "error": str(e)[:200]})
+            if in_account:   # it's safely in the linked account, so that still counts as saved
+                self.send_text("saved\nSaved to your songs")
+                return
             message = str(e) if isinstance(e, spotify.SpotifyError) else "Couldn't reach Spotify."
             self.send_text("error\n" + message)
 
@@ -628,6 +677,86 @@ class Handler(BaseHTTPRequestHandler):
         forwarded = [a.strip() for a in self.headers.get("X-Forwarded-For", "").split(",") if a.strip()]
         return forwarded[-1] if forwarded else self.client_address[0]
 
+    # ---------- accounts ----------
+    def signed_in_user(self):
+        """The signed-in person (from the Authorization header the page sends), or None."""
+        auth = self.headers.get("Authorization", "")
+        token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+        return accounts.user_from_token(load_env(), token) if token else None
+
+    def send_me(self):
+        user = self.signed_in_user()
+        if not user:
+            self.send_json(401, {"ok": False, "signed_in": False})
+            return
+        try:
+            self.send_json(200, accounts.summary(load_env(), user))
+        except (accounts.AccountError, urllib.error.URLError) as e:
+            print("Couldn't load account:", e)
+            self.send_json(502, {"ok": False, "message": "Couldn't load your account. Try again in a moment."})
+
+    def account_action(self, path):
+        """POST /me/...: things only a signed-in person can do to their own account."""
+        user = self.signed_in_user()
+        if not user:
+            self.send_json(401, {"ok": False, "message": "Please sign in first."})
+            return
+        if not _under_limit(_account_actions, self.visitor(), 300):
+            self.send_json(429, {"ok": False, "message": "Too many requests. Try again in a while."})
+            return
+        env = load_env()
+        try:
+            body = json.loads(self.read_body(2000) or b"{}")
+        except (ValueError, json.JSONDecodeError):
+            body = {}
+        try:
+            if path == "/me/name":
+                name = accounts.set_display_name(env, user["id"], str(body.get("name", "")))
+                self.send_json(200, {"ok": True, "name": name})
+            elif path == "/me/points":
+                got = accounts.award_game_points(env, user["id"], str(body.get("kind", "")))
+                self.send_json(200, {"ok": True, "awarded": got, "points": accounts.total_points(env, user["id"])})
+            elif path == "/me/link-watch":
+                right = code_is_right(self.visitor(), str(body.get("code", "")))
+                if right is None:
+                    self.send_json(429, {"ok": False, "message": "Too many tries. Wait a while and try again."})
+                elif not right:
+                    self.send_json(403, {"ok": False, "message": "That code doesn't match the one on your watch's home screen."})
+                else:
+                    accounts.link_watch(env, user["id"])
+                    track("watch_linked")
+                    self.send_json(200, {"ok": True, "message": "Your watch is linked! Songs you save on it will appear here."})
+            elif path == "/me/unlink-watch":
+                accounts.unlink_watch(env, user["id"])
+                self.send_json(200, {"ok": True, "message": "Watch unlinked."})
+            else:
+                self.send_error(404)
+        except (accounts.AccountError, urllib.error.URLError) as e:
+            print("Account action failed:", e)
+            self.send_json(502, {"ok": False, "message": "Couldn't update your account. Try again in a moment."})
+
+    def send_intro_round(self):
+        """Beat the Intro: one round. Uses the player's own songs when signed in."""
+        if not allowed_game_round(self.visitor()):
+            self.send_json(429, {"ok": False, "message": "That's a lot of rounds! Take a break and come back soon."})
+            return
+        env = load_env(); mine = []
+        user = self.signed_in_user()
+        try:
+            if user:
+                mine = [(s["title"], s["artist"]) for s in accounts.list_songs(env, user["id"], 50)]
+            elif accounts.enabled(env):
+                mine = []   # signed out: well-known songs only, never someone else's
+            else:
+                mine = [(s["title"], s["artist"]) for s in spotify.playlist_songs(env)][:50]
+        except Exception as e:   # the game still works with the popular songs if this fails
+            print("Couldn't load songs for Beat the Intro:", e)
+        r = intro.next_round(mine)
+        if not r:
+            self.send_json(502, {"ok": False, "message": "Couldn't load a song clip right now. Try again in a moment."})
+            return
+        self.send_json(200, {"ok": True, **r})
+
     def save_from_web(self):
         """The web page's "Add to playlist" button. Saves only a song this server just identified."""
         try:
@@ -639,20 +768,46 @@ class Handler(BaseHTTPRequestHandler):
         if not song:
             self.send_json(400, {"ok": False, "message": "That match has expired. Sing again to save it."})
             return
+        env = load_env()
+        if not accounts.enabled(env):
+            # No accounts set up (e.g. an old .env): the original behaviour, one shared Sung It playlist.
+            try:
+                spotify.save_song(env, song["title"], song["artist"], song.get("spotify_id"))
+                self.send_json(200, {"ok": True, "message": f"Saved {song['title']} to the Sung It playlist!",
+                                     "playlist_url": spotify.playlist_url()})
+            except (spotify.SpotifyError, urllib.error.URLError, KeyError) as e:
+                print("Spotify save failed (web):", e)
+                message = str(e) if isinstance(e, spotify.SpotifyError) else "Couldn't reach Spotify."
+                self.send_json(502, {"ok": False, "message": message})
+            return
+        user = self.signed_in_user()
+        if not user:
+            # Keep the ticket usable, so they can sign in and still save this song.
+            issue_save_ticket_again(ticket, song)
+            self.send_json(401, {"ok": False, "signed_in": False, "message": "Sign in to save songs to your account."})
+            return
         try:
-            spotify.save_song(load_env(), song["title"], song["artist"], song.get("spotify_id"))
-            print(f"Saved to Spotify (web): {song['title']} by {song['artist']}")
-            self.send_json(200, {"ok": True, "message": f"Saved {song['title']} to the Sung It playlist!",
-                                 "playlist_url": spotify.playlist_url()})
-        except (spotify.SpotifyError, urllib.error.URLError, KeyError) as e:
-            print("Spotify save failed (web):", e)
-            message = str(e) if isinstance(e, spotify.SpotifyError) else "Couldn't reach Spotify."
-            self.send_json(502, {"ok": False, "message": message})
+            accounts.add_song(env, user["id"], song["title"], song["artist"], song.get("spotify_url", ""), "web")
+        except (accounts.AccountError, urllib.error.URLError) as e:
+            print("Couldn't save to account:", e)
+            self.send_json(502, {"ok": False, "message": "Couldn't save to your account. Try again."})
+            return
+        print(f"Saved to account (web): {song['title']} by {song['artist']}")
+        if accounts.watch_owner(env) == user["id"]:
+            # The watch owner's songs also go into their Sung It playlist on Spotify (as before).
+            try:
+                spotify.save_song(env, song["title"], song["artist"], song.get("spotify_id"))
+            except (spotify.SpotifyError, urllib.error.URLError, KeyError) as e:
+                print("Spotify save failed (web):", e)
+        self.send_json(200, {"ok": True, "message": f"Saved {song['title']} to your songs! +{accounts.SONG_POINTS} Karry Points"})
 
     def do_POST(self):
         global last_watch_match
         if self.path == "/save":
             self.save_from_web()
+            return
+        if self.path.startswith("/me/"):
+            self.account_action(self.path)
             return
         # Once WATCH_KEY is set, the watch routes only answer the real watch (it sends the key).
         if self.path in ("/identify-watch", "/save-watch", "/reject-watch") and not self.is_my_watch():
@@ -691,6 +846,12 @@ class Handler(BaseHTTPRequestHandler):
                 return
             body = self.read_body(200).decode("ascii", "ignore")
             track("watch_game_answered", {"correct": "correct=1" in body})
+            owner = accounts.watch_owner(load_env())
+            if owner and "correct=1" in body:   # watch game points go to the linked account
+                try:
+                    accounts.award_game_points(load_env(), owner, "lyric_correct")
+                except (accounts.AccountError, urllib.error.URLError) as e:
+                    print("Couldn't add watch game points:", e)
             self.send_text("ok")
             return
         if self.path == "/watch/checkin":

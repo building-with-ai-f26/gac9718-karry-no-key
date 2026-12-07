@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="/karry-no-key-logo-pink.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Karry-No-Key</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* Brand: pink #EE5A93 and Fredoka (see the brand guide), with plum ink #2A1F2D and soft pink. */
     :root { --pink: #EE5A93; --pink-dark: #B8336A; --pink-light: #FFB3CF; --ink: #2A1F2D; --soft: #FFF3F8; --plum: #2A1F2D; }
@@ -51,7 +52,9 @@
     .menu label, .menu h3 { display: block; font-weight: 700; margin: 0 0 6px; font-size: 17px; }
     .menu p { margin: 0; color: #5E4D62; line-height: 1.4; }
     .menu input { width: 100%; font-family: inherit; font-size: 17px; padding: 10px 12px; border: 2px solid var(--pink); border-radius: 12px; }
-    .menu .row { display: flex; gap: 8px; margin-top: 10px; }
+    .menu .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .menu a.small { text-decoration: none; display: inline-flex; align-items: center; }
+    .menu .ghost-btn { background: #fff !important; color: var(--pink-dark) !important; border: 2px solid var(--pink) !important; }
     .menu a { display: block; padding: 10px 4px; color: var(--pink-dark); font-weight: 600; text-decoration: none; }
     .menu .small { border: none; border-radius: 999px; background: var(--pink); color: #fff; font-family: inherit;
                    font-weight: 700; font-size: 15px; padding: 10px 16px; cursor: pointer; }
@@ -112,6 +115,7 @@
     .songs .badge { margin-left: auto; flex: none; background: var(--pink); color: #fff; border-radius: 999px; font-size: 13px;
                     font-weight: 700; padding: 4px 10px; }
     .empty { color: #E8D6E3; margin: 6px 0; }
+    .empty a { color: var(--pink-light); font-weight: 700; }
 
     /* ---- Laptops and bigger: everything fits on one screen, no page scrolling.
        If a column has more than fits (lots of results or songs), only that column scrolls. ---- */
@@ -167,6 +171,79 @@
       .welcome { font-size: 20px; text-align: center; }
       .games { grid-template-columns: 1fr; }
     }
+
+    /* ---- Premium finish, matching the game pages ---- */
+    :root { --mist: #E8D6E3; --plum-2: #3A2B3E; }
+    .stage { background: radial-gradient(900px 500px at 50% -10%, #FFE1EE 0%, transparent 60%), var(--soft); }
+    .nav, .side { position: relative; isolation: isolate; }
+    .side { overflow: hidden; }
+    @media (min-width: 1001px) { .side { overflow-y: auto; } }
+    .nav::before, .side::before { content: ""; position: absolute; z-index: -1; width: 420px; height: 420px; border-radius: 50%; pointer-events: none;
+                                  background: radial-gradient(circle, rgba(238,90,147,.28), transparent 65%); }
+    .nav::before { top: -160px; left: -200px; } .side::before { top: -180px; right: -220px; }
+    .welcome { font-size: 30px; letter-spacing: -.01em; }
+    .sub { font-size: 20px; line-height: 1.45; }
+    button#rec { background: linear-gradient(180deg, #F46C9F, var(--pink)); font-size: 27px;
+                 box-shadow: 0 0 0 14px rgba(238,90,147,.12), 0 0 0 28px rgba(238,90,147,.06), 0 24px 50px -12px rgba(238,90,147,.75); }
+    button#rec:hover { transform: translateY(-3px) scale(1.02); }
+    .points-label { background: linear-gradient(180deg, #F46C9F, var(--pink)); padding: 10px 22px; box-shadow: 0 14px 30px -10px rgba(238,90,147,.8); }
+    .points-total { font-size: 52px; }
+    .points-how { color: #B9A6B6; font-size: 14px; }
+    a#find { border-radius: 999px; box-shadow: 0 12px 28px -14px rgba(0,0,0,.6); font-size: 16px; min-height: 54px; }
+    .icon-btn { border-radius: 16px; } .icon-btn:hover { background: rgba(255,255,255,.1); }
+    .menu { border-radius: 24px; padding: 20px; width: auto; left: 12px; right: 12px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.6); }
+    .menu p { font-size: 16px; }
+    .menu a { padding: 12px 4px; font-size: 17px; }
+    .menu .small { background: linear-gradient(180deg, #F46C9F, var(--pink)); padding: 12px 18px; font-size: 16px; }
+    .menu input { border-radius: 14px; padding: 12px 14px; }
+
+    /* Game buttons: plum tiles, like the game pages */
+    .games { gap: 16px; }
+    .game { position: relative; overflow: hidden; justify-content: flex-start; text-align: left; gap: 16px; border-radius: 24px;
+            background: var(--plum); color: #fff; padding: 16px 20px; min-height: 84px; font-size: 21px;
+            box-shadow: 0 20px 44px -18px rgba(42,31,45,.6); transition: transform .15s ease, box-shadow .15s ease; }
+    .game::after { content: ""; position: absolute; right: -60px; top: -80px; width: 200px; height: 200px; border-radius: 50%;
+                   background: radial-gradient(circle, rgba(238,90,147,.4), transparent 65%); pointer-events: none; }
+    .game:hover { background: var(--plum); transform: translateY(-3px); box-shadow: 0 26px 50px -18px rgba(42,31,45,.7); }
+    .game .gicon { flex: none; width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+                   background: linear-gradient(180deg, #F46C9F, var(--pink)); box-shadow: 0 10px 22px -8px rgba(238,90,147,.8); }
+    .game .gicon svg { width: 24px; height: 24px; fill: #fff; }
+    .game .glabel small { display: block; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+                          color: var(--pink-light); opacity: 1; margin-bottom: 2px; }
+
+    /* Song cards and results */
+    .side-h { font-size: 32px; margin-bottom: 20px; }
+    .side-h.second { margin-top: 36px; margin-bottom: 20px; }
+    .songs a, .songs .nolink { border-radius: 18px; padding: 12px 14px; transition: transform .15s ease; }
+    .songs a:hover { transform: translateY(-2px); box-shadow: 0 0 0 3px var(--pink); }
+    .songs img { border-radius: 12px; }
+    .songs .badge { background: rgba(238,90,147,.14); color: var(--pink-dark); }
+    .card { border-radius: 22px; padding: 18px 20px; box-shadow: 0 16px 36px -20px rgba(42,31,45,.45); }
+    .card button.save { background: linear-gradient(180deg, #F46C9F, var(--pink)); box-shadow: 0 10px 22px -10px rgba(238,90,147,.8); padding: 10px 20px; }
+
+    /* First-visit "what should we call you?" pop-up */
+    .hello { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+             background: rgba(42,31,45,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: fade .25s ease-out; }
+    .hello-card { position: relative; overflow: hidden; width: 100%; max-width: 480px; background: var(--plum); color: #fff; text-align: center;
+                  border-radius: 32px; padding: 44px 36px 32px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); animation: rise .3s ease-out; }
+    .hello-card::before { content: ""; position: absolute; top: -200px; right: -160px; width: 420px; height: 420px; border-radius: 50%;
+                          background: radial-gradient(circle, rgba(238,90,147,.35), transparent 65%); pointer-events: none; }
+    .hello-card > * { position: relative; }
+    .hello-card img { width: 180px; height: auto; margin: 0 auto 18px; display: block; }
+    .hello-card h2 { margin: 0 0 8px; font-size: 34px; font-weight: 700; line-height: 1.1; }
+    .hello-card h2 em { font-style: normal; color: var(--pink); }
+    .hello-card p { margin: 0 0 24px; font-size: 18px; color: var(--mist); }
+    .hello-card input { width: 100%; font: inherit; font-size: 22px; text-align: center; padding: 16px 20px; border-radius: 18px;
+                        border: 2px solid transparent; color: var(--ink); background: #fff; }
+    .hello-card input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(238,90,147,.3); }
+    .hello-card .go { width: 100%; margin-top: 16px; border: none; border-radius: 999px; min-height: 64px; cursor: pointer; font: inherit;
+                      font-weight: 700; font-size: 22px; color: #fff; background: linear-gradient(180deg, #F46C9F, var(--pink));
+                      box-shadow: 0 18px 40px -12px rgba(238,90,147,.75); }
+    .hello-card .skip { margin-top: 12px; background: none; border: none; font: inherit; font-size: 16px; font-weight: 600;
+                        color: #B9A6B6; cursor: pointer; padding: 8px; }
+    .hello-card .skip:hover { color: #fff; }
+    @keyframes fade { from { opacity: 0; } } @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+    @media (prefers-reduced-motion: reduce) { .hello, .hello-card { animation: none; } }
   </style>
   <!-- PostHog analytics (project key is public by design; secrets stay in .env) -->
   <script>
@@ -186,22 +263,27 @@
       <span>My Account</span>
     </button>
     <div class="menu" id="profile-menu" hidden>
-      <form id="name-form">
+      <div id="signed-out-menu">
+        <h3>Make it yours</h3>
+        <p>Sign in to keep your own songs and Karry Points. Nobody else can see them.</p>
+        <div class="row"><a class="small" href="/settings">Sign in</a><a class="small ghost-btn" href="/settings#create">Create account</a></div>
+      </div>
+      <form id="name-form" hidden>
         <label for="name-input">What should we call you?</label>
         <input id="name-input" maxlength="30" autocomplete="given-name" placeholder="Your first name" />
-        <div class="row"><button class="small" type="submit">Save</button></div>
+        <div class="row"><button class="small" type="submit">Save</button><a class="small ghost-btn" href="/settings">Account settings</a></div>
       </form>
     </div>
 
     <section class="points" aria-live="polite">
       <div class="points-label">My Karry Points</div>
       <div class="points-total"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EE5A93" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/><path fill="#FFB3CF" d="M19.5 1l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2L16.6 3l2-.3z"/></svg><span id="points">0</span></div>
-      <p class="points-how">+100 for every song you sing and save, +10 for every lyric you finish.</p>
+      <p class="points-how">+100 for every song you save, plus points from games.</p>
       <span id="points-pop"></span>
     </section>
 
     <div class="nav-bottom">
-      <a id="find" href="/find" onclick="window.posthog && posthog.capture('tapped_find_my')">📍 Where&#8217;s my Karry&#8209;No&#8209;Key?</a>
+      <a id="find" href="/find" onclick="window.posthog && posthog.capture('tapped_find_my')">Where&#8217;s my Karry&#8209;No&#8209;Key?</a>
       <div class="nav-icons">
         <button class="icon-btn" id="settings-btn" aria-label="Settings" aria-expanded="false" aria-controls="settings-menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
@@ -213,9 +295,9 @@
     </div>
     <div class="menu" id="settings-menu" hidden>
       <h3>Settings</h3>
-      <a href="/find">📍 Where's my Karry-No-Key?</a>
-      <a id="menu-playlist" href="#" target="_blank" rel="noopener" hidden>🎧 Open Sung It on Spotify</a>
-      <a href="#" id="edit-name">✏️ Change my name</a>
+      <a href="/find">Where&#8217;s my Karry-No-Key?</a>
+      <a href="/settings" id="menu-account">Sign in</a>
+      <a href="#" id="edit-name" hidden>Change my name</a>
     </div>
     <div class="menu" id="shop-menu" hidden>
       <h3>Karry Shop: coming soon</h3>
@@ -235,16 +317,15 @@
     </div>
 
     <div class="games">
-      <a class="game" href="/beat" onclick="window.posthog && posthog.capture('tapped_beat_intro')"><span>Play Beat the Intro<small>Coming soon</small></span></a>
-      <a class="game" href="/play" onclick="window.posthog && posthog.capture('tapped_play')">Play Finish the Lyric</a>
+      <a class="game" href="/beat" onclick="window.posthog && posthog.capture('tapped_beat_intro')"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="glabel"><small>Game</small>Beat the Intro</span></a>
+      <a class="game" href="/play" onclick="window.posthog && posthog.capture('tapped_play')"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v10.6A3.5 3.5 0 1 0 11 18V8h8V4z"/></svg></span><span class="glabel"><small>Game</small>Finish the Lyric</span></a>
     </div>
   </main>
 
   <aside class="side" aria-label="Your songs">
     <h2 class="side-h">Recently Sung</h2>
-    <a class="all" id="recent-all" href="#" target="_blank" rel="noopener" hidden>See the whole Sung It playlist →</a>
     <ol class="songs" id="recent-list"></ol>
-    <p class="empty" id="recent-empty" hidden>No songs yet. Sing one and tap "Add to playlist"!</p>
+    <p class="empty" id="recent-empty" hidden></p>
     <div id="top-wrap" hidden>
       <h2 class="side-h second">Top Song</h2>
       <ol class="songs" id="top-list"></ol>
@@ -252,6 +333,18 @@
   </aside>
 </div>
 
+<div class="hello" id="hello" role="dialog" aria-modal="true" aria-labelledby="hello-title" hidden>
+  <form class="hello-card" id="hello-form">
+    <img src="/karry-no-key-logo-pink.svg" alt="" width="662" height="213" />
+    <h2 id="hello-title">Hey, <em>superstar!</em></h2>
+    <p>What should we call you?</p>
+    <input id="hello-name" maxlength="30" autocomplete="given-name" placeholder="Your first name" aria-label="Your first name" />
+    <button class="go" type="submit">Let&#8217;s sing</button>
+    <button class="skip" type="button" id="hello-skip">Maybe later</button>
+  </form>
+</div>
+
+<script src="/account.js"></script>
 <script>
   const RECORD_SECONDS = 12;
   const TARGET_RATE = 16000; // smaller file, still plenty for voice
@@ -381,7 +474,7 @@
     button.textContent = "Saving…";
     let data = { ok: false, message: "Couldn't reach Karry-No-Key. Try again." };
     try {
-      const resp = await fetch("/save", { method: "POST", headers: { "Content-Type": "application/json" },
+      const resp = await KNK.authFetch("/save", { method: "POST", headers: { "Content-Type": "application/json" },
                                           body: JSON.stringify({ ticket: m.save_ticket }) });
       data = await resp.json();
     } catch (e) {}
@@ -398,6 +491,16 @@
         link.textContent = " See the playlist →";
         note.append(link);
       }
+    } else if (data.signed_in === false) {
+      // Not signed in: remember this song, and save it as soon as they're back from signing in.
+      try { localStorage.setItem("knk-pending-save", JSON.stringify({ ticket: m.save_ticket, title: m.title, at: Date.now() })); } catch (e) {}
+      button.textContent = "Add to playlist";
+      document.querySelectorAll("button.save").forEach((b) => (b.disabled = false));
+      note.textContent = "";
+      const link = document.createElement("a");
+      link.href = "/settings"; link.textContent = "Sign in or create an account";
+      note.append(link, " and we\u2019ll save " + m.title + " for you.");
+      track("save_needs_sign_in", { title: m.title });
     } else {
       button.textContent = "Add to playlist";
       document.querySelectorAll("button.save").forEach((b) => (b.disabled = false));
@@ -405,6 +508,17 @@
     }
     card.append(note);
   }
+
+  // Back from signing in with a song waiting to be saved? Save it now.
+  async function savePendingSong() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem("knk-pending-save") || "null"); localStorage.removeItem("knk-pending-save"); } catch (e) {}
+    if (!p || Date.now() - p.at > 14 * 60 * 1000 || !(await KNK.session())) return;
+    const data = await KNK.post("/save", { ticket: p.ticket });
+    document.getElementById("status").textContent = data.ok ? data.message : "Couldn\u2019t save " + p.title + ". Sing it again to save it.";
+    if (data.ok) { track("saved_to_spotify", { title: p.title, after_sign_in: true }); loadRecent(); }
+  }
+  savePendingSong();
 
   // "Recently Sung" and "Top Song": songs in the Sung It playlist. Song names come from Spotify,
   // so they're always inserted as plain text, never as HTML.
@@ -427,16 +541,14 @@
     return li;
   }
 
-  // Karry Points: +100 for every song in your Sung It playlist (from the web or the watch), plus
-  // the points you've won in games on this device. Until sign-in arrives, the playlist is shared,
-  // so the song points are shared too.
+  // Karry Points and songs. Signed in: YOUR songs (from the web and your linked watch) and your
+  // points, from your account. Signed out: nothing personal, just game points won on this device.
   let lastPoints = null;
   const SONGS_SHOWN = 3;
   function gamePoints() {
     try { return parseInt(localStorage.getItem("knk-game-points") || "0", 10) || 0; } catch (e) { return 0; }
   }
-  function showPoints(songCount) {
-    const total = (songCount || 0) * 100 + gamePoints();
+  function showPoints(total) {
     document.getElementById("points").textContent = total.toLocaleString();
     if (lastPoints !== null && total > lastPoints) {
       const pop = document.getElementById("points-pop");
@@ -449,33 +561,85 @@
     lastPoints = total;
   }
 
-  async function loadRecent() {
+
+  // First visit: a friendly pop-up asking for their name (once; "Maybe later" won't ask again on this device).
+  let helloShown = false;
+  function askName() {
+    let name = "", asked = false;
+    try { name = localStorage.getItem(NAME_KEY) || ""; asked = localStorage.getItem("knk-name-asked") === "1"; } catch (e) {}
+    if (helloShown || name || asked) return;
+    helloShown = true;
+    document.getElementById("hello").hidden = false;
+    setTimeout(() => document.getElementById("hello-name").focus(), 50);
+    track("name_popup_shown");
+  }
+  function closeHello() {
+    document.getElementById("hello").hidden = true;
+    try { localStorage.setItem("knk-name-asked", "1"); } catch (e) {}
+  }
+  document.getElementById("hello-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const typed = document.getElementById("hello-name").value.trim().slice(0, 30);
+    if (!typed) { document.getElementById("hello-name").focus(); return; }
+    const r = (await KNK.enabled()) ? await KNK.post("/me/name", { name: typed }) : { ok: true, name: typed };
+    if (r.ok) { try { localStorage.setItem(NAME_KEY, r.name || typed); } catch (e) {} }
+    closeHello();
+    showName();
+    track("set_name", { from: "popup" });
+  });
+  document.getElementById("hello-skip").addEventListener("click", () => { closeHello(); track("name_popup_skipped"); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("hello").hidden) closeHello(); });
+
+  // Accounts switched off (no Supabase keys yet): the original shared Sung It list, no sign-in.
+  async function loadShared() {
     let data = { ok: false, songs: [] };
     try { data = await (await fetch("/recent-songs", { cache: "no-store" })).json(); } catch (e) {}
+    document.getElementById("signed-out-menu").hidden = true;
+    document.getElementById("name-form").hidden = false;
+    document.getElementById("menu-account").hidden = true;
+    document.getElementById("edit-name").hidden = false;
+    for (const a of document.querySelectorAll('#name-form a[href="/settings"]')) a.hidden = true;
     const list = document.getElementById("recent-list");
     list.textContent = "";
-    // The newest few, so Top Song stays on screen underneath (the full list is one tap away on Spotify).
     for (const song of (data.songs || []).slice(0, SONGS_SHOWN)) list.append(songCard(song));
     const empty = document.getElementById("recent-empty");
-    empty.textContent = data.ok ? 'No songs yet. Sing one and tap "Add to playlist"!'
-                                : (data.message || "Couldn't load your songs right now.");
+    empty.textContent = data.ok ? 'No songs yet. Sing one and tap "Add to playlist"!' : (data.message || "Couldn\u2019t load your songs right now.");
     empty.hidden = (data.songs || []).length > 0;
-
-    if (data.ok) showPoints(data.song_count);
+    if (data.ok) showPoints((data.song_count || 0) * 100 + gamePoints());
     const top = data.top_song;
     document.getElementById("top-wrap").hidden = !top;
     const topList = document.getElementById("top-list");
     topList.textContent = "";
-    if (top) topList.append(songCard(top, top.count > 1 ? "Saved " + top.count + "×" : ""));
+    if (top) topList.append(songCard(top, top.count > 1 ? "Saved " + top.count + "\u00D7" : ""));
+    askName();
+  }
 
-    const ok = /^https:\/\/open\.spotify\.com\/playlist\//.test(data.playlist_url || "");
-    for (const id of ["recent-all", "menu-playlist"]) {
-      const link = document.getElementById(id);
-      link.hidden = !ok;
-      if (ok) link.href = data.playlist_url;
-    }
+  async function loadRecent() {
+    if (!(await KNK.enabled())) return loadShared();
+    const session = await KNK.session();
+    const data = session ? await KNK.me() : null;
+    showAccount(session, data);
+    if (data) askName();
+    const list = document.getElementById("recent-list");
+    list.textContent = "";
+    const songs = (data && data.songs) || [];
+    for (const song of songs.slice(0, SONGS_SHOWN)) list.append(songCard(song, song.source === "watch" ? "Watch" : ""));
+    const empty = document.getElementById("recent-empty");
+    empty.innerHTML = !session ? '<a href="/settings">Sign in</a> to see the songs you’ve sung here.'
+                    : data ? 'No songs yet. Sing one and tap "Add to playlist"!' : "Couldn’t load your songs right now.";
+    empty.hidden = songs.length > 0;
+
+    showPoints(data ? data.points : session ? (lastPoints || 0) : gamePoints());
+    const top = data && data.top_song;
+    document.getElementById("top-wrap").hidden = !top;
+    const topList = document.getElementById("top-list");
+    topList.textContent = "";
+    if (top) topList.append(songCard(top, top.count > 1 ? "Saved " + top.count + "×" : ""));
   }
   loadRecent();
+  // Keep the songs fresh, so a song saved on the watch pops up here by itself.
+  setInterval(() => { if (!document.hidden) loadRecent(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadRecent(); });
 
   // Top bar: your name (kept only in this browser) and a small settings menu.
   const NAME_KEY = "knk-name";
@@ -490,15 +654,15 @@
       "Hey{n}! What\u2019s stuck in your head today?",
       "Hum it, sing it, belt it{c}. I\u2019m listening",
       "Encore! Welcome back{c}",
-      "Warm up those vocal cords{c} \u{1F3A4}",
+      "Warm up those vocal cords{c}",
       "Name that tune{c}? Let\u2019s go",
       "Shower singer or stadium star{c}? Show me",
       "Got an earworm{c}? Let\u2019s catch it",
     ],
-    morning: ["Morning{n}, ready to drop some beats?", "Rise and sing{c} \u2600\uFE0F", "Coffee first{c}, or straight to the chorus?"],
+    morning: ["Morning{n}, ready to drop some beats?", "Rise and sing{c}", "Coffee first{c}, or straight to the chorus?"],
     afternoon: ["Afternoon{n}! Time for a sing-along?", "Lunchtime ballad{c}? I\u2019m all ears"],
     evening: ["Evening{n}, what\u2019s tonight\u2019s anthem?", "Golden hour{c}. Hit me with a power ballad"],
-    night: ["Late-night karaoke{c}? Keep it down for the neighbours \u{1F319}", "Still up{c}? Sing me your midnight song"],
+    night: ["Late-night karaoke{c}? Keep it down for the neighbours", "Still up{c}? Sing me your midnight song"],
   };
   function pickGreeting(name) {
     const h = new Date().getHours();
@@ -511,10 +675,20 @@
     try { localStorage.setItem("knk-last-greeting", pick); } catch (e) {}
     return pick.replace("{n}", name ? " " + name : "").replace("{c}", name ? ", " + name : "");
   }
-  function showName() {
+  function showAccount(session, data) {
+    document.getElementById("signed-out-menu").hidden = !!session;
+    document.getElementById("name-form").hidden = !session;
+    document.getElementById("edit-name").hidden = !session;
+    document.getElementById("menu-account").textContent = session ? "Account & password" : "Sign in";
+    if (data) { try { data.name ? localStorage.setItem(NAME_KEY, data.name) : localStorage.removeItem(NAME_KEY); } catch (e) {} }
+    if (!session) { try { localStorage.removeItem(NAME_KEY); } catch (e) {} }
+    if (data || !session) showName(false);
+  }
+  function showName(newGreeting) {
     let name = "";
     try { name = localStorage.getItem(NAME_KEY) || ""; } catch (e) {}
-    document.getElementById("welcome").textContent = pickGreeting(name);
+    if (newGreeting !== false || showName.lastName !== name) document.getElementById("welcome").textContent = pickGreeting(name);
+    showName.lastName = name;
     document.querySelector("#profile-btn span").textContent = name ? name + "\u2019s Account" : "My Account";
     document.getElementById("name-input").value = name;
   }
@@ -533,10 +707,11 @@
   document.getElementById("settings-btn").addEventListener("click", () => toggleMenu("settings-btn", "settings-menu"));
   document.getElementById("shop-btn").addEventListener("click", () => { toggleMenu("shop-btn", "shop-menu"); track("tapped_shop"); });
   document.getElementById("edit-name").addEventListener("click", (e) => { e.preventDefault(); toggleMenu("profile-btn", "profile-menu"); });
-  document.getElementById("name-form").addEventListener("submit", (e) => {
+  document.getElementById("name-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("name-input").value.trim().slice(0, 30);
-    try { name ? localStorage.setItem(NAME_KEY, name) : localStorage.removeItem(NAME_KEY); } catch (e) {}
+    const typed = document.getElementById("name-input").value.trim().slice(0, 30);
+    const r = (await KNK.enabled()) ? await KNK.post("/me/name", { name: typed }) : { ok: true, name: typed };
+    if (r.ok) { try { r.name ? localStorage.setItem(NAME_KEY, r.name) : localStorage.removeItem(NAME_KEY); } catch (e) {} }
     showName();
     toggleMenu("profile-btn", "profile-menu");
     track("set_name");

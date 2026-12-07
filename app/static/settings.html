@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My account · Karry-No-Key</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/brand.css" />
+    <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Eh Rh Ph Oh Lh qh init yd bd dd fd Sd wc md xd ad Ed Ad Rd Pd Od Fd capture getExtension gr pd gd calculateEventProperties Ld register register_once register_for_session unregister unregister_for_session zd hd jd getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Hd identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset Ud shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty qd Td createPersonProfile setInternalOrTestUser Bd Uh zh opt_in_capturing opt_out_capturing Hh has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing $d debug kc Ls getPageViewId captureTraceFeedback captureTraceMetric rd".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_CHj8esjkwBFXBDRnBq6GFavcuJAyKmhJJ9stAEoG4KNJ', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30',
+        person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
+    })
+  </script>
+</head>
+<body>
+<main>
+  <a href="/"><img class="logo" src="/karry-no-key-logo-pink.svg" alt="Karry-No-Key home" width="662" height="213" /></a>
+
+  <section class="stage" id="loading"><p class="sub" style="margin:0">Loading&#8230;</p></section>
+  <section class="stage" id="off" hidden>
+    <span class="eyebrow">Your account</span>
+    <h1>Coming <em>soon</em></h1>
+    <p class="sub" style="margin-bottom:0">Accounts aren&#8217;t switched on yet. You can still sing, save and play without one.</p>
+  </section>
+
+  <!-- Signed out: sign in or create an account -->
+  <section class="stage" id="signed-out" hidden>
+    <span class="eyebrow">Your account</span>
+    <h1 id="out-title">Welcome back!</h1>
+    <p class="sub">Your songs and Karry Points, saved to your own account. Nobody else can see them.</p>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-in" aria-selected="true">Sign in</button>
+        <button role="tab" id="tab-up" aria-selected="false">Create account</button>
+      </div>
+      <form id="auth-form">
+        <div id="name-row" hidden>
+          <label for="up-name">First name</label>
+          <input id="up-name" maxlength="30" autocomplete="given-name" />
+        </div>
+        <label for="email">Email</label>
+        <input id="email" type="email" required autocomplete="email" />
+        <label for="password">Password</label>
+        <input id="password" type="password" required minlength="8" autocomplete="current-password" />
+        <p class="hint" id="pw-hint" hidden>At least 8 characters.</p>
+        <button class="big full" id="auth-btn" type="submit">Sign in</button>
+        <p class="msg" id="auth-msg" role="status"></p>
+      </form>
+      <button class="link-btn" id="forgot" type="button">Forgot your password?</button>
+    </div>
+  </section>
+
+  <!-- Coming back from a "reset your password" email -->
+  <section class="stage" id="recovery" hidden>
+    <span class="eyebrow">Your account</span>
+    <h1>New <em>password</em></h1>
+    <div class="panel">
+      <form id="recovery-form">
+        <label for="rec-pw">New password</label>
+        <input id="rec-pw" type="password" required minlength="8" autocomplete="new-password" />
+        <button class="big full" type="submit">Save new password</button>
+        <p class="msg" id="rec-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Signed in: settings -->
+  <section class="stage" id="signed-in" hidden>
+    <span class="eyebrow">Settings</span>
+    <h1>My <em>account</em></h1>
+    <p class="sub" id="who"></p>
+
+    <div class="panel">
+      <h2>Your details</h2>
+      <form id="name-form">
+        <label for="name">First name</label>
+        <input id="name" maxlength="30" autocomplete="given-name" />
+        <button class="big quiet full" type="submit">Save name</button>
+        <p class="msg" id="name-msg" role="status"></p>
+      </form>
+      <form id="email-form">
+        <label for="new-email">Email</label>
+        <input id="new-email" type="email" required autocomplete="email" />
+        <button class="big quiet full" type="submit">Change email</button>
+        <p class="msg" id="email-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Change password</h2>
+      <form id="pw-form">
+        <label for="new-pw">New password</label>
+        <input id="new-pw" type="password" required minlength="8" autocomplete="new-password" />
+        <label for="new-pw2">Type it again</label>
+        <input id="new-pw2" type="password" required minlength="8" autocomplete="new-password" />
+        <button class="big quiet full" type="submit">Change password</button>
+        <p class="msg" id="pw-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>My watch</h2>
+      <div id="watch-linked" hidden>
+        <p class="ok-line">Your Karry-No-Key watch is linked</p>
+        <p class="hint">Songs you save and games you win on the watch go into this account.</p>
+        <button class="link-btn" id="unlink" type="button">Unlink watch</button>
+      </div>
+      <form id="watch-form">
+        <p class="hint" style="margin:0 0 6px">Type the 6-digit code from your watch&#8217;s home screen. Songs you save and games you win on the watch will then show up here.</p>
+        <label for="watch-code">Watch code</label>
+        <input id="watch-code" class="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" />
+        <button class="big full" type="submit">Link my watch</button>
+      </form>
+      <p class="msg" id="watch-msg" role="status"></p>
+    </div>
+
+    <button class="big quiet full" id="sign-out" type="button">Sign out</button>
+  </section>
+
+  <a class="ghost" href="/">&#8592; Back to Karry-No-Key</a>
+</main>
+
+<script src="/account.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const track = (e, p) => { if (window.posthog) posthog.capture(e, p || {}); };
+  function say(id, text, good) { const el = $(id); el.textContent = text; el.className = "msg " + (good ? "good" : "bad"); }
+  let mode = "in", supa = null;
+
+  function setMode(m) {
+    mode = m;
+    $("tab-in").setAttribute("aria-selected", String(m === "in"));
+    $("tab-up").setAttribute("aria-selected", String(m === "up"));
+    $("name-row").hidden = m !== "up";
+    $("pw-hint").hidden = m !== "up";
+    $("out-title").textContent = m === "up" ? "Join Karry-No-Key" : "Welcome back!";
+    $("auth-btn").textContent = m === "up" ? "Create my account" : "Sign in";
+    $("password").autocomplete = m === "up" ? "new-password" : "current-password";
+    $("auth-msg").textContent = "";
+  }
+  $("tab-in").onclick = () => setMode("in");
+  $("tab-up").onclick = () => setMode("up");
+  if (location.hash === "#create") setMode("up");
+
+  async function show(session) {
+    $("loading").hidden = true;
+    $("signed-out").hidden = !!session;
+    $("signed-in").hidden = !session;
+    if (!session) return;
+    // A name typed when creating the account (before the email was confirmed) is saved now.
+    let pending = "";
+    try { pending = localStorage.getItem("knk-pending-name") || ""; } catch (e) {}
+    if (pending) { await KNK.post("/me/name", { name: pending }); try { localStorage.removeItem("knk-pending-name"); } catch (e) {} }
+    const me = await KNK.me();
+    $("who").textContent = "Signed in as " + session.user.email;
+    $("new-email").value = session.user.email || "";
+    if (me) {
+      $("name").value = me.name || "";
+      $("watch-linked").hidden = !me.watch_linked;
+      $("watch-form").hidden = !!me.watch_linked;
+      try { me.name ? localStorage.setItem("knk-name", me.name) : 0; } catch (e) {}
+    }
+  }
+
+  $("auth-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("email").value.trim(), password = $("password").value;
+    $("auth-btn").disabled = true;
+    say("auth-msg", mode === "up" ? "Creating your account…" : "Signing in…", true);
+    let error = null, session = null;
+    if (mode === "up") {
+      const name = $("up-name").value.trim().slice(0, 30);
+      try { name && localStorage.setItem("knk-pending-name", name); } catch (e) {}
+      ({ data: { session }, error } = await supa.auth.signUp({ email, password,
+        options: { emailRedirectTo: location.origin + "/settings" } }));
+      if (!error && !session) {
+        say("auth-msg", "Nearly there! Check your email and tap the link to confirm your account.", true);
+        track("signed_up", { needs_confirm: true });
+        $("auth-btn").disabled = false;
+        return;
+      }
+      if (!error) track("signed_up", { needs_confirm: false });
+    } else {
+      ({ data: { session }, error } = await supa.auth.signInWithPassword({ email, password }));
+      if (!error) track("signed_in");
+    }
+    $("auth-btn").disabled = false;
+    if (error) { say("auth-msg", error.message.replace("Invalid login credentials", "That email and password don’t match."), false); return; }
+    let pending = "";
+    try { pending = localStorage.getItem("knk-pending-name") || ""; } catch (e) {}
+    if (pending) { await KNK.post("/me/name", { name: pending }); try { localStorage.removeItem("knk-pending-name"); } catch (e) {} }
+    location.href = "/";
+  });
+
+  $("forgot").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    if (!email) { say("auth-msg", "Type your email above first, then tap “Forgot your password?”", false); return; }
+    const { error } = await supa.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/settings" });
+    say("auth-msg", error ? error.message : "Check your email for a link to set a new password.", !error);
+  });
+
+  $("recovery-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await supa.auth.updateUser({ password: $("rec-pw").value });
+    if (error) { say("rec-msg", error.message, false); return; }
+    say("rec-msg", "Password saved!", true);
+    setTimeout(() => { $("recovery").hidden = true; supa.auth.getSession().then(({ data }) => show(data.session)); }, 900);
+  });
+
+  $("name-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = await KNK.post("/me/name", { name: $("name").value });
+    if (r.ok) { try { r.name ? localStorage.setItem("knk-name", r.name) : localStorage.removeItem("knk-name"); } catch (e) {} }
+    say("name-msg", r.ok ? "Saved!" : (r.message || "Couldn’t save."), r.ok);
+  });
+
+  $("email-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await supa.auth.updateUser({ email: $("new-email").value.trim() },
+                                                 { emailRedirectTo: location.origin + "/settings" });
+    say("email-msg", error ? error.message : "Check both inboxes and tap the confirm links to finish.", !error);
+  });
+
+  $("pw-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("new-pw").value !== $("new-pw2").value) { say("pw-msg", "Those two passwords don’t match.", false); return; }
+    const { error } = await supa.auth.updateUser({ password: $("new-pw").value });
+    if (!error) { $("new-pw").value = ""; $("new-pw2").value = ""; track("changed_password"); }
+    say("pw-msg", error ? error.message : "Password changed!", !error);
+  });
+
+  $("watch-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = await KNK.post("/me/link-watch", { code: $("watch-code").value.trim() });
+    say("watch-msg", r.message || (r.ok ? "Linked!" : "Couldn’t link."), r.ok);
+    if (r.ok) { $("watch-code").value = ""; $("watch-linked").hidden = false; $("watch-form").hidden = true; }
+  });
+  $("unlink").addEventListener("click", async () => {
+    const r = await KNK.post("/me/unlink-watch");
+    say("watch-msg", r.message || "", r.ok);
+    if (r.ok) { $("watch-linked").hidden = true; $("watch-form").hidden = false; }
+  });
+
+  $("sign-out").addEventListener("click", async () => {
+    await supa.auth.signOut();
+    try { localStorage.removeItem("knk-name"); } catch (e) {}
+    track("signed_out");
+    location.href = "/";
+  });
+
+  (async () => {
+    supa = await KNK.load();
+    if (!supa) { $("loading").hidden = true; $("off").hidden = false; return; }
+    supa.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") {
+        $("loading").hidden = true; $("signed-out").hidden = true; $("signed-in").hidden = true; $("recovery").hidden = false;
+      }
+    });
+    const { data } = await supa.auth.getSession();
+    if ($("recovery").hidden) show(data.session);
+  })();
+</script>
+</body>
+</html>

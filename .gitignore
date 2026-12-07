@@ -34,3 +34,6 @@ watch/**/secrets.h
 
 # Spotify login token (never commit)
 .spotify_token.json
+
+# Local test files
+.uitest/

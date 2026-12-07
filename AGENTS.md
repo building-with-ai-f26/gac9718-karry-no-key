@@ -52,7 +52,7 @@ The app is deployed as a Render **Web Service** from this GitHub repo. Live URL:
 
 ## 4. Ask Me First (never do these without the human saying yes in chat)
 - **Deleting data or changing storage:** deleting files, the "Sung It" playlist or songs in it, git history (`git reset --hard`, force push, rebasing pushed commits), or adding or changing a database.
-- **Keys, secrets and permissions:** reading, printing, creating, rotating or moving any key or token (`.env`, Render environment variables, `secrets.h`, Spotify or ACRCloud dashboards); changing Spotify app settings, redirect URIs or scopes; changing who can access the repo or the Render service.
+- **Keys, secrets and permissions:** reading, printing, creating, rotating or moving any key or token (`.env`, Render environment variables, `secrets.h`, Spotify, ACRCloud or Supabase dashboards); changing Supabase Row Level Security rules or auth settings; changing Spotify app settings, redirect URIs or scopes; changing who can access the repo or the Render service.
 - **Anything that costs money:** upgrading Render, ACRCloud, PostHog or Spotify plans, adding a paid service, or raising the rate limits (each extra sing is an ACRCloud call).
 - **Production:** changing Render settings, triggering a deploy, or rolling back.
 - **Flashing the watch** with new firmware.
@@ -62,3 +62,5 @@ The app is deployed as a Render **Web Service** from this GitHub repo. Live URL:
 2. **Check the API docs are current before using an endpoint.** The agent used Spotify's old `POST /users/{id}/playlists` and `/tracks` endpoints, which return 403 for new apps since Spotify's February 2026 changes. Use `POST /me/playlists` and `POST /playlists/{id}/items`, and check the current docs for any new endpoint.
 3. **Never trust the first `X-Forwarded-For` entry.** The first version of the rate limit used it, and the security audit showed anyone could get past the limit by sending a fake address. Use the address the host adds.
 4. **Never repeat secrets in chat or logs.** When checking whether a key leaked, compare values in a script and print only "found / not found".
+5. **Supabase's new secret keys go in the `apikey` header only.** They are not JWTs, so sending one as `Authorization: Bearer` fails. Users' sign-in tokens go in `Authorization`; the secret key never leaves the server.
+6. **Test with two accounts.** Any change to songs or points must be checked with two signed-in users to prove one can't see the other's data (`/me` for user B must stay empty after user A saves).
