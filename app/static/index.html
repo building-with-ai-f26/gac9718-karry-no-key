@@ -244,6 +244,26 @@
     .hello-card .skip:hover { color: #fff; }
     @keyframes fade { from { opacity: 0; } } @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
     @media (prefers-reduced-motion: reduce) { .hello, .hello-card { animation: none; } }
+
+    /* Karry Kow, the mascot: wanders through the side bars and hops onto Beat the Intro */
+    #kow { position: absolute; left: 0; top: 0; width: 84px; height: 112px; z-index: 50; opacity: 0; pointer-events: none; will-change: transform; }
+    #kow.on { pointer-events: auto; cursor: pointer; }
+    #kow .face { width: 100%; height: 100%; transform-origin: 50% 50%; }
+    #kow.left .face { transform: scaleX(-1); }
+    #kow svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 10px rgba(42,31,45,.25)); }
+    #kow .leg { transform-box: fill-box; transform-origin: 50% 0; }
+    #kow.walking .leg.a { animation: kow-step .5s ease-in-out infinite; }
+    #kow.walking .leg.b { animation: kow-step .5s ease-in-out infinite reverse; }
+    #kow.walking .body { animation: kow-bob .25s ease-in-out infinite alternate; }
+    #kow .tail { transform-box: fill-box; transform-origin: 100% 100%; animation: kow-tail 1.6s ease-in-out infinite; }
+    @keyframes kow-step { 0%,100% { transform: rotate(10deg); } 50% { transform: rotate(-10deg); } }
+    @keyframes kow-bob { 0% { transform: translateY(0) rotate(-2deg); } 100% { transform: translateY(-3px) rotate(2deg); } }
+    #kow .body { transform-box: view-box; transform-origin: 50% 90%; }
+    @keyframes kow-tail { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-12deg); } }
+    #kow .moo { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -6px); background: #fff; color: var(--pink-dark);
+                font-weight: 700; font-size: 16px; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+                box-shadow: 0 8px 20px -8px rgba(42,31,45,.5); opacity: 0; transition: opacity .2s; pointer-events: none; }
+    #kow .moo.show { opacity: 1; }
   </style>
   <!-- PostHog analytics (project key is public by design; secrets stay in .env) -->
   <script>
@@ -317,8 +337,8 @@
     </div>
 
     <div class="games">
-      <a class="game" href="/beat" onclick="window.posthog && posthog.capture('tapped_beat_intro')"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="glabel"><small>Game</small>Beat the Intro</span></a>
-      <a class="game" href="/play" onclick="window.posthog && posthog.capture('tapped_play')"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v10.6A3.5 3.5 0 1 0 11 18V8h8V4z"/></svg></span><span class="glabel"><small>Game</small>Finish the Lyric</span></a>
+      <a class="game" href="/beat" onclick="window.posthog && posthog.capture('tapped_beat_intro')"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="glabel">Beat the Intro</span></a>
+      <a class="game" href="/play" onclick="window.posthog && posthog.capture('tapped_play')"><span class="gicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v10.6A3.5 3.5 0 1 0 11 18V8h8V4z"/></svg></span><span class="glabel">Finish the Lyric</span></a>
     </div>
   </main>
 
@@ -342,6 +362,67 @@
     <button class="go" type="submit">Let&#8217;s sing</button>
     <button class="skip" type="button" id="hello-skip">Maybe later</button>
   </form>
+</div>
+
+<div id="kow" aria-hidden="true">
+  <div class="face">
+    <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest">
+      <g stroke="#2A1F2D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- tail -->
+        <g class="tail"><path d="M30 108 C 16 106, 12 94, 18 84" fill="none"/>
+          <path d="M18 84 c-6 -2 -8 -9 -3 -12 c4 3 6 8 3 12z" fill="#EE5A93"/></g>
+        <!-- legs -->
+        <g class="leg a"><path d="M44 124 v20 a8 8 0 0 0 16 0 v-20z" fill="#fff"/><path d="M44 142 a8 7 0 0 0 16 0 v4 a8 7 0 0 1 -16 0z" fill="#2A1F2D"/></g>
+        <g class="leg b"><path d="M64 124 v20 a8 8 0 0 0 16 0 v-20z" fill="#fff"/><path d="M64 142 a8 7 0 0 0 16 0 v4 a8 7 0 0 1 -16 0z" fill="#2A1F2D"/></g>
+        <g class="body">
+          <!-- body -->
+          <ellipse cx="62" cy="106" rx="32" ry="30" fill="#fff"/>
+          <path d="M86 88 c6 6 8 16 4 24 c-6 -2 -12 -10 -10 -18 c1 -4 3 -6 6 -6z" fill="#2A1F2D" stroke="none"/>
+          <path d="M36 112 c-4 6 -2 14 4 16 c4 -4 4 -12 0 -16z" fill="#2A1F2D" stroke="none"/>
+          <ellipse cx="62" cy="112" rx="16" ry="16" fill="#FFE1EE" stroke="none"/>
+          <!-- arm with mic -->
+          <path d="M88 100 c10 -2 16 -10 16 -18" fill="none" stroke-width="9" stroke="#2A1F2D"/>
+          <path d="M88 100 c10 -2 16 -10 16 -18" fill="none" stroke-width="5" stroke="#fff"/>
+          <rect x="99" y="66" width="8" height="18" rx="3" fill="#2A1F2D" transform="rotate(14 103 75)"/>
+          <circle cx="105" cy="62" r="8" fill="#EE5A93"/>
+          <path d="M100 59 h10 M99 63 h12 M100 67 h10" stroke="#fff" stroke-width="1.4"/>
+          <!-- other arm -->
+          <path d="M36 98 c-8 4 -12 12 -10 18" fill="none" stroke-width="9" stroke="#2A1F2D"/>
+          <path d="M36 98 c-8 4 -12 12 -10 18" fill="none" stroke-width="5" stroke="#fff"/>
+          <!-- head -->
+          <path d="M40 26 c-4 -8 -2 -14 2 -16 c2 4 4 10 4 14z" fill="#F7E7C6"/>
+          <path d="M80 26 c4 -8 2 -14 -2 -16 c-2 4 -4 10 -4 14z" fill="#F7E7C6"/>
+          <ellipse cx="22" cy="40" rx="14" ry="7" transform="rotate(20 22 40)" fill="#fff"/>
+          <ellipse cx="22" cy="40" rx="8" ry="3.4" transform="rotate(20 22 40)" fill="#FFB3CF" stroke="none"/>
+          <ellipse cx="98" cy="40" rx="14" ry="7" transform="rotate(-20 98 40)" fill="#fff"/>
+          <ellipse cx="98" cy="40" rx="8" ry="3.4" transform="rotate(-20 98 40)" fill="#FFB3CF" stroke="none"/>
+          <ellipse cx="60" cy="50" rx="32" ry="30" fill="#fff"/>
+          <path d="M76 24 c8 2 14 8 15 16 c-6 2 -12 -1 -15 -6 c-2 -3 -2 -7 0 -10z" fill="#2A1F2D" stroke="none"/>
+          <!-- snout -->
+          <ellipse cx="60" cy="66" rx="20" ry="13" fill="#FFB3CF"/>
+          <ellipse cx="52" cy="63" rx="2.6" ry="3.6" fill="#B8336A" stroke="none"/>
+          <ellipse cx="68" cy="63" rx="2.6" ry="3.6" fill="#B8336A" stroke="none"/>
+          <path d="M53 71 q7 6 14 0" fill="none" stroke-width="2.6"/>
+          <!-- eyes with lashes -->
+          <g class="eyes">
+            <ellipse cx="47" cy="46" rx="6" ry="7.5" fill="#2A1F2D" stroke="none"/>
+            <ellipse cx="73" cy="46" rx="6" ry="7.5" fill="#2A1F2D" stroke="none"/>
+            <circle cx="49.2" cy="43.2" r="2.3" fill="#fff" stroke="none"/><circle cx="75.2" cy="43.2" r="2.3" fill="#fff" stroke="none"/>
+            <path d="M41 41 l-4 -3 M42 38 l-3 -4 M45 37 l-1 -4" stroke-width="2.2"/>
+            <path d="M79 41 l4 -3 M78 38 l3 -4 M75 37 l1 -4" stroke-width="2.2"/>
+          </g>
+          <ellipse cx="38" cy="58" rx="5" ry="3" fill="#FFB3CF" stroke="none" opacity=".9"/>
+          <ellipse cx="83" cy="58" rx="5" ry="3" fill="#FFB3CF" stroke="none" opacity=".9"/>
+          <!-- bow -->
+          <path d="M60 20 c-8 -10 -22 -14 -24 -6 c-2 8 6 16 24 6z" fill="#EE5A93"/>
+          <path d="M60 20 c8 -10 22 -14 24 -6 c2 8 -6 16 -24 6z" fill="#EE5A93"/>
+          <path d="M44 12 c4 2 8 4 10 7 M76 12 c-4 2 -8 4 -10 7" fill="none" stroke="#FFB3CF" stroke-width="2"/>
+          <circle cx="60" cy="20" r="5.5" fill="#F46C9F"/>
+        </g>
+      </g>
+    <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozYWE0ZTgxOS1jMWU1LTRlYjUtYTY3OS0wNmRkYmFiZGNkMWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaAAqOG+kiS3S6N0vLicMcn8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplY2Y1N2ExZS0xMjI5LTQxNTktODkzZS05OTQ4YWEzZDJmMDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoJgQcy1+ACmnh4OL5YLuvnwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggjkk80Ad6omC4eTLjigsjRdYomMuzSKmA6fOkC6TooIekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLmDgaQq6B+ZyAxekjczWKAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJQlumEYU2OaTlcmZ7ae+rPaaTn550YjLIuE+uQasvlPZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQ8PZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjNhYTRlODE5LWMxZTUtNGViNS1hNjc5LTA2ZGRiYWJkY2QxYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEwOWUyZWViLTliODItNGZjMi04ZWMyLTUxNGY2ODFmM2M5ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCOSTzQB3qiYLh5MuOKCyNF1iiYy7NIqYDp86QLpOigh6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggd4iXjCj1N53GYfzrm1DsQFMiBM74+dtLZW15VdoCzlSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3aJgew//Uaa0kxQwmUoCleAkH2xi+qT03DrDLGP3OY90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHdGo6brMVx/SeXGoYUdZhW816W1xhe9myEyUiUEp+4sMF5jTM47TM/pHJMKC5lk7o7K9QSPYyzYRWaPyxtepaA=</c2pa:manifest></metadata></svg>
+  </div>
+  <span class="moo">Making mooooosic!</span>
 </div>
 
 <script src="/account.js"></script>
@@ -589,6 +670,101 @@
   });
   document.getElementById("hello-skip").addEventListener("click", () => { closeHello(); track("name_popup_skipped"); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.getElementById("hello").hidden) closeHello(); });
+
+
+  // ---------- Karry Kow ----------
+  // Every so often she strolls into a side bar or hops up onto the Beat the Intro button, then wanders off.
+  (function () {
+    const kow = document.getElementById("kow");
+    if (!kow || !kow.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const W = 84, H = 112, SPEED = 0.07;   // pixels per millisecond
+    const page = (r) => ({ left: r.left + scrollX, right: r.right + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY, width: r.width });
+    let busy = false;
+    const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const at = (x, y) => `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    let pos = { x: 0, y: 0 };
+    function jumpTo(x, y) { pos = { x, y }; kow.style.transform = at(x, y); }
+    async function walk(x, y) {
+      kow.classList.toggle("left", x < pos.x);
+      kow.classList.add("walking");
+      const ms = Math.max(400, Math.hypot(x - pos.x, y - pos.y) / SPEED);
+      const anim = kow.animate([{ transform: at(pos.x, pos.y) }, { transform: at(x, y) }], { duration: ms, easing: "linear", fill: "forwards" });
+      await anim.finished;
+      kow.style.transform = at(x, y); anim.cancel();
+      pos = { x, y };
+      kow.classList.remove("walking");
+    }
+    async function hop(x, y) {
+      kow.classList.toggle("left", x < pos.x);
+      const mid = { x: (pos.x + x) / 2, y: Math.min(pos.y, y) - 36 };
+      const anim = kow.animate([{ transform: at(pos.x, pos.y) }, { transform: at(mid.x, mid.y) }, { transform: at(x, y) }],
+                               { duration: 520, easing: "ease-in-out", fill: "forwards" });
+      await anim.finished;
+      kow.style.transform = at(x, y); anim.cancel();
+      pos = { x, y };
+    }
+    async function fade(to, ms = 300) {
+      const anim = kow.animate([{ opacity: +kow.style.opacity || 0 }, { opacity: to }], { duration: ms, fill: "forwards" });
+      await anim.finished;
+      kow.style.opacity = to; anim.cancel();
+    }
+    function shown(el) { if (!el) return null; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight ? page(r) : null; }
+
+    const scenes = {
+      async beat() {   // walk along, hop up onto the Beat the Intro button, have a look around, wander off
+        const tile = shown(document.querySelector('.game[href="/beat"]'));
+        if (!tile) return false;
+        const floor = tile.bottom - H + 4, top = tile.top - H + 6;
+        jumpTo(tile.left - W - 10, floor); await fade(1);
+        await walk(tile.left - W + 10, floor);
+        await hop(tile.left + tile.width * 0.35 - W / 2, top);
+        await sleep(2600);
+        kow.classList.toggle("left"); await sleep(900); kow.classList.toggle("left"); await sleep(900);
+        await walk(tile.right - W, top);
+        await Promise.all([walk(tile.right + 40, top), fade(0, 1200)]);   // strolls off along the top, fading away
+        return true;
+      },
+      async side() {   // stroll into the songs column, stop for a moment, stroll back out
+        const side = shown(document.querySelector(".side"));
+        if (!side) return false;
+        const y = Math.min(side.bottom, scrollY + innerHeight) - H - 18;
+        jumpTo(side.right + 4, y); kow.style.opacity = 1;
+        await walk(side.left + side.width / 2 - W / 2, y);
+        await sleep(2400);
+        await walk(side.right + 4, y);
+        kow.style.opacity = 0;
+        return true;
+      },
+      async nav() {   // pop out from the left edge onto the Find my button, then head back
+        const find = shown(document.getElementById("find"));
+        if (!find) return false;
+        const y = find.top - H + 8;
+        jumpTo(find.left - W - 4, y); kow.style.opacity = 1;
+        await walk(find.left + find.width / 2 - W / 2, y);
+        await sleep(2400);
+        await walk(find.left - W - 4, y);
+        kow.style.opacity = 0;
+        return true;
+      },
+    };
+    async function stroll() {
+      const blocked = !document.getElementById("hello").hidden || document.hidden ||
+                      (document.getElementById("rec") && document.getElementById("rec").classList.contains("recording"));
+      if (!busy && !blocked) {
+        busy = true; kow.classList.add("on");
+        const order = ["beat", "side", "nav"].sort(() => Math.random() - 0.5);
+        try { for (const name of order) if (await scenes[name]()) break; } catch (e) {}
+        kow.classList.remove("on", "walking"); kow.style.opacity = 0; busy = false;
+      }
+      setTimeout(stroll, 16000 + Math.random() * 14000);
+    }
+    kow.addEventListener("click", () => {
+      const moo = kow.querySelector(".moo"); moo.classList.add("show");
+      setTimeout(() => moo.classList.remove("show"), 1600);
+      track("clicked_karry_kow");
+    });
+    setTimeout(stroll, 3500);
+  })();
 
   // Accounts switched off (no Supabase keys yet): the original shared Sung It list, no sign-in.
   async function loadShared() {
