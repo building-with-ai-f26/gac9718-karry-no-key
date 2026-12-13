@@ -8,7 +8,7 @@ Karry-No-Key works end to end. Sing into the watch, it names the song, and one t
 
 ## What I realistically need
 
-**"AI", parsed out.** I don't need a better language model. The product uses one specialist service, **ACRCloud's humming recognition**, (melody matching). Claude was my build tool, not part of the product. My evals: 2/2 correct when I sang (Build 2), 3/4 (Build 3), but only 1/4 at Thanksgiving, when casual, off-key singers rejected 3 of 4 matches. So ACRCloud is good enough when you know the song. The fixes are around it: hide low-confidence guesses ("Not sure, try the chorus!"), add a closer mic (being soldered on), and measure the rejection rate in PostHog before and after.
+**Where the AI is.** The only AI in Karry-No-Key is song recognition: **ACRCloud** listens to the tune you sing and matches it to a song. Claude helped me build it but isn't part of the product. My evals: 2/2 correct when I sang (Build 2), 3/4 (Build 3), but only 1/4 at Thanksgiving, when casual, off-key singers rejected 3 of 4 matches. So ACRCloud is good enough when you know the song. The fixes are around it: hide low-confidence guesses ("Not sure, try the chorus!"), add a closer mic (being soldered on), and measure the rejection rate in PostHog before and after.
 
 **An ACRCloud partnership.** A contact at ACRCloud is keen to partner, as long as Karry-No-Key credits them and shows their logo. That's the right call for now, because building my own would need a song catalogue and licensing. Longer term I want my own recognition engine, trained on the singing Karry-No-Key collects, once usage justifies it.
 
@@ -37,6 +37,8 @@ Karry-No-Key works end to end. Sing into the watch, it names the song, and one t
 
 1. **A hardware/wearables founder or product lead** who has shipped a consumer device, for design for manufacture, mic placement, battery life, FCC/CE certification and a realistic unit cost.
 2. **A music licensing contact** at Musixmatch, LyricFind or a label, to price licensed lyrics and find a faster route to Spotify (or Apple Music) access for the app.
+3. **Someone who has launched a consumer app**, to help with the App Store launch: review, privacy rules, and pairing a watch with a phone.
+4. **Shopify and e-commerce support.** I want to sell accessories for the watch in the app, which users can unlock with the Karry Points they earn from games and karaoke. Taking payments and storing orders raises the stakes, so I'll also need a proper check of the security and safety side before it goes live.
 
 ## How I'll know whether to keep going (by mid-March)
 
